@@ -21,13 +21,13 @@
 
 | 路径 | 内容 |
 |---|---|
-| `PolarEncoder/` | 无状态三值嵌入编码器（PolarEnc），目前为空 |
-| `PolarAttention/` | 三值 / 免 Softmax 注意力（PolarAttn），目前为空 |
+| [`PolarEncoder/`](PolarEncoder/README.md) | 无状态三值嵌入编码器（PolarEnc）；已有实现、可恢复训练入口及阶段实验 |
+| [`PolarAttention/`](PolarAttention/README.md) | 三值 / 免 Softmax 注意力（PolarAttn）；PA2 正式训练与官方 `dev` 评估已完成 |
 | `PolarLIF/` | PTCLIF 神经元及其 SHD、快权重研究；自带 `pyproject.toml`、`uv.lock` 与运行说明 |
 
 各子项目自行冻结协议、自述接口。根目录只记录讨论层面的定位、命名与证据。
 
-> **迁移未完成**：`PolarEncoder/` 与 `PolarAttention/` 尚空；`PolarLIF/` 已迁入原 PTC-LIF 仓库的全部内容。
+> **当前进度**：PolarEnc 已实现可暂停与恢复的实验代码；[PolarAttn](PolarAttention/README.md) 已完成 PA0 合成验收和 PA1 训练侧准入，PA2 正式训练已封存、[官方 `dev` 已独立评估](PolarAttention/Docs/Results/PA2_SST2_官方dev结果.md)且两项主对比的实用性均未定；`PolarLIF/` 已迁入原 PTC-LIF 仓库的全部内容。
 >
 > **不要移动子项目的 `pyproject.toml`、`uv.lock` 或 `.python-version`**：已冻结的结果清单按仓库相对路径对这些文件做哈希，移动会使冻结运行的复核失效。
 

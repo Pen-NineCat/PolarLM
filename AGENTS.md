@@ -11,7 +11,7 @@
 
 | Path | Contents |
 |---|---|
-| `PolarEncoder/` | Stateless ternary embedding encoder (PolarEnc), currently empty |
+| `PolarEncoder/` | Stateless ternary embedding encoder (PolarEnc), resumable SST-2 experiments, and run guides |
 | `PolarAttention/` | Ternary / softmax-free attention (PolarAttn), currently empty |
 | `PolarLIF/` | The PTCLIF neuron and its SHD and fast-weight studies; carries its own `pyproject.toml`, `uv.lock` and run guides |
 
@@ -44,4 +44,4 @@ Work inside `PolarLIF/` with its own lockfile; run `uv sync --locked` there befo
 
 ## Handoff
 
-Once there is an implementation, maintain `PolarLIF/Docs/Handoff/Current.md` with three sections: stable interfaces, active implementation areas, and coupling points. Record entry points, public signatures, and shared state such as device configuration, seeds, caches, and paths. Summarize the motivation, affected interfaces, verification, and remaining work when handing off. Do not create empty handoff files before there is code to document.
+Once there is an implementation, maintain `Polar*/Docs/Handoff/Current.md` with three sections: stable interfaces, active implementation areas, and coupling points. Record entry points, public signatures, and shared state such as device configuration, seeds, caches, and paths. Summarize the motivation, affected interfaces, verification, and remaining work when handing off. Do not create empty handoff files before there is code to document.

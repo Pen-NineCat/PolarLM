@@ -43,3 +43,5 @@ Thumbs.db
 *.safetensors
 **/data/
 **/results/
+# PA reports are source documents; keep the local run tree ignored on Windows.
+!/PolarAttention/Docs/Results/
