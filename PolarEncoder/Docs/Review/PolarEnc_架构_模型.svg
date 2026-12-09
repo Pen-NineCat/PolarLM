@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1330" width="1600" height="1330">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .ttl   {fill:#0f172a;font-size:31px;font-weight:700}
+      .sub   {fill:#64748b;font-size:14.5px}
+      .head  {fill:#0f172a;font-size:15px;font-weight:600}
+      .head2 {fill:#0f172a;font-size:14px;font-weight:600}
+      .body  {fill:#334155;font-size:13.5px}
+      .small {fill:#64748b;font-size:12.5px}
+      .shape {fill:#475569;font-size:12px;font-family:'Consolas','Cascadia Mono',monospace}
+      .mono  {fill:#0f172a;font-size:12.5px;font-family:'Consolas','Cascadia Mono',monospace}
+      .eq    {fill:#0f172a;font-size:14.5px;font-family:'Cambria Math','Cambria',Georgia,serif}
+      .chip  {fill:#ffffff;font-size:12px;font-weight:600}
+      .kpi   {fill:#0f172a;font-size:13.5px;font-weight:600}
+      .line  {stroke:#e2e8f0;stroke-width:1}
+      .arrow {stroke:#94a3b8;stroke-width:1.7;fill:none}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1330" fill="#ffffff"/>
+
+  <text x="70" y="56" class="ttl">PolarEnc 模型与算子架构</text>
+  <text x="70" y="86" class="sub">PolarClassifier：无状态多步三值嵌入编码 · T=4 编码槽 × d=128 · L=64 · FP32 确定性训练 · 实现见 polarenc/model.py</text>
+
+  <!-- ================= 左侧：前向数据通路 ================= -->
+
+  <rect x="70" y="120" width="810" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="94" y="146" class="head">输入 · ids [B,64] + valid_mask [B,64]</text>
+  <text x="94" y="170" class="body">官方 SST-2 规范化 token → 词表 ≤16,384；右截断、右补齐；空文本映射为 1 个 &lt;unk&gt;</text>
+
+  <path d="M475,188 L475,210" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="212" width="810" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="94" y="238" class="head">嵌入相加 · X = E_tok[ids] + E_pos[:L]</text>
+  <text x="860" y="238" class="shape" text-anchor="end">X [B,64,128]</text>
+  <text x="94" y="260" class="body">词嵌入 std 1.0（padding_idx=0）、位置嵌入 std 0.1；PAD 位置置零</text>
+
+  <path d="M475,276 L475,298" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="300" width="810" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="94" y="326" class="head">嵌入投影 · Linear(128 → T·128)，一次 GEMM 内按槽分块</text>
+  <text x="860" y="326" class="shape" text-anchor="end">U_emb [4,B,64,128]</text>
+  <text x="94" y="348" class="body">每槽 t 一组 W_t、b_t（标准差 1/√d，偏置 0）；reshape → transpose 得 [T,B,L,d]</text>
+
+  <path d="M475,364 L475,386" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="388" width="810" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="740" y="402" width="120" height="28" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="800" y="421" class="chip" text-anchor="middle" style="fill:#1d4ed8">embed 站点</text>
+  <text x="94" y="416" class="head">三值量化 Q_emb（可学习阈值 θ^emb ∈ R^T）</text>
+  <text x="94" y="440" class="body">S_emb ∈ {−1,0,+1}；事件指示 F_emb = P+N 进入发放率正则</text>
+  <text x="94" y="462" class="small">校准方式随码型：binary 用 U 的 0.8 分位；magnitude / signed 用 |U| 的 0.8 分位</text>
+
+  <path d="M475,480 L475,502" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="504" width="810" height="126" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="94" y="530" class="head">共享 Pre-LN Transformer 块 × 1（每槽复用同一套权重）</text>
+  <text x="860" y="530" class="shape" text-anchor="end">T·B 折叠进 batch</text>
+  <text x="94" y="556" class="body">· 形状折叠：reshape(T·B, L, 128)；槽之间不递归、不互相注意，只在读出端按槽拼接</text>
+  <text x="94" y="578" class="body">· LN → QKV(128→3·128, 4 头) → SDPA（MATH 后端, PAD 键掩码）→ 残差</text>
+  <text x="94" y="600" class="body">· LN → FFN(128→256→128, GELU) → 残差；块输出 PAD 重新归零；dropout 0</text>
+
+  <path d="M475,630 L475,652" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="654" width="810" height="60" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="94" y="678" class="head">深层共享仿射 · Linear(128 → 128)，跨槽共享权重</text>
+  <text x="860" y="678" class="shape" text-anchor="end">U_deep [4,B,64,128]</text>
+  <text x="94" y="700" class="body">深层无连续旁路：读出只能经过第二个量化点</text>
+
+  <path d="M475,714 L475,736" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="738" width="810" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="740" y="752" width="120" height="28" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="800" y="771" class="chip" text-anchor="middle" style="fill:#6d28d9">deep 站点</text>
+  <text x="94" y="766" class="head">三值量化 Q_deep（独立阈值 θ^deep ∈ R^T）</text>
+  <text x="94" y="790" class="body">S_deep ∈ {−1,0,+1}；事件指示 F_deep 进入发放率正则</text>
+  <text x="94" y="812" class="small">PE3 位置矩阵在此切换 binary / signed；深层与嵌入层的码型可独立选择</text>
+
+  <path d="M475,830 L475,852" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="854" width="810" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="94" y="878" class="head">掩码均值池化 · Σ_L S_deep / Σ_L m</text>
+  <text x="860" y="878" class="shape" text-anchor="end">[4,B,128] → [B,512]</text>
+  <text x="94" y="900" class="body">PAD 不进分母；按固定槽序 t=0…T−1 拼接，不跨槽求均值</text>
+
+  <path d="M475,916 L475,938" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="940" width="810" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="94" y="964" class="head">线性读出头 · Linear(512 → 2)</text>
+  <text x="860" y="964" class="shape" text-anchor="end">logits [B,2]</text>
+  <text x="94" y="986" class="body">二分类交叉熵；选模看内部验证正确数，并列取最早轮次</text>
+
+  <path d="M475,996 L475,1018" class="arrow" marker-end="url(#ar)"/>
+
+  <rect x="70" y="1020" width="810" height="92" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text x="94" y="1046" class="head">训练目标 · L = CE(logits, y) + λ·(L_fr^emb + L_fr^deep)</text>
+  <text x="94" y="1070" class="body">L_fr = (1/T)·Σ_t | r̂_t − 0.20 |；r̂_t 为逐步有效元素活动率；两个量化点各计一项</text>
+  <text x="94" y="1092" class="small">三臂共用同一 λ（PE1 第一档全面达标值 0.20）；不加分支平衡项，负支占比只如实记录</text>
+
+  <!-- ================= 右侧：算子与口径 ================= -->
+
+  <rect x="920" y="120" width="610" height="990" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="946" y="152" class="head2">量化算子 Q：单点定义与训练口径</text>
+
+  <text x="946" y="186" class="eq">H(a) = 1[a &gt; 0]</text>
+  <text x="946" y="212" class="eq">P_t = H(U_t − θ_t)　　N_t = H(−U_t − θ_t)</text>
+  <text x="946" y="238" class="eq">θ_t = 10⁻³ + softplus(ρ_t)，ρ_t ∈ R 可学习</text>
+  <text x="946" y="262" class="small">恰等于阈值时输出 0；θ_t &gt; 0 保证正负两支互斥</text>
+  <line x1="946" y1="278" x2="1504" y2="278" class="line"/>
+
+  <text x="946" y="302" class="head2">三种码型（同一 U、θ，最后乘掩码 m）</text>
+
+  <rect x="946" y="316" width="558" height="30" fill="#e2e8f0"/>
+  <text x="956" y="336" class="small" font-weight="600">模式</text>
+  <text x="1066" y="336" class="small" font-weight="600">输出 S_t</text>
+  <text x="1216" y="336" class="small" font-weight="600">事件 F_t</text>
+  <text x="1356" y="336" class="small" font-weight="600">用途</text>
+
+  <rect x="946" y="346" width="558" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="956" y="366" class="mono">binary</text>
+  <text x="1066" y="366" class="mono">P_t</text>
+  <text x="1216" y="366" class="mono">P_t</text>
+  <text x="1356" y="366" class="body">单侧二值基线</text>
+
+  <rect x="946" y="376" width="558" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="956" y="396" class="mono">magnitude</text>
+  <text x="1066" y="396" class="mono">P_t + N_t</text>
+  <text x="1216" y="396" class="mono">P_t + N_t</text>
+  <text x="1356" y="396" class="body">双尾、不带极性</text>
+
+  <rect x="946" y="406" width="558" height="30" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="956" y="426" class="mono">signed</text>
+  <text x="1066" y="426" class="mono">P_t − N_t</text>
+  <text x="1216" y="426" class="mono">P_t + N_t</text>
+  <text x="1356" y="426" class="body">双尾 + 极性（主方案）</text>
+
+  <text x="946" y="462" class="head2">代理反传（前向仍是硬判定）</text>
+  <text x="946" y="488" class="eq">g_h(a) = max(1 − |a| / h, 0) / h</text>
+  <text x="946" y="512" class="eq">∂S_t/∂U_t：g₊ ｜ g₊ − g₋ ｜ g₊ + g₋</text>
+  <text x="946" y="534" class="small">依次对应 binary / magnitude / signed；g± = g_h(±U_t − θ_t)，每个 H 各自套同一 h</text>
+  <text x="946" y="556" class="small">负支必须有梯度；不以全局梯度范数代替分支检查</text>
+
+  <text x="946" y="582" class="head2">校准：训练内一次，不按验证集或测试集重标</text>
+  <text x="946" y="608" class="small">固定训练校准样本汇总非 PAD 的 U_t（float64 累加，避免整块复制）</text>
+  <text x="946" y="632" class="small">θ_t 取 0.8 分位（binary 用 U；magnitude / signed 用 |U|），下限 2×10⁻³ 后写回 ρ_t</text>
+  <text x="946" y="656" class="small">h_t = 0.5 · max(RMS(U_t), 0.01)，随 checkpoint 保存，不按 batch 重估</text>
+  <text x="946" y="680" class="small">深层窗口统一用「全二值参考嵌入」的深层 U；深层阈值仍用本臂 U</text>
+
+  <text x="946" y="706" class="head2">掩码、数值与诊断</text>
+  <text x="946" y="732" class="small">PAD 输出严格为 0：不进阈值、损失、熵、注意力键或池化分母</text>
+  <text x="946" y="756" class="small">拒绝错误形状、非布尔掩码、整条全 PAD 的样本；U/θ/h 非有限时显式失败</text>
+  <text x="946" y="780" class="small">诊断返回 [T,C] 计数：pos / neg / event / near_pos / near_neg / denominator</text>
+
+  <text x="946" y="806" class="head2">口径与成本（T=4, d=128）</text>
+  <text x="946" y="832" class="small">编码仿射+阈值 66,052；词表 13,759 时整模型 1,985,418（含词/位置嵌入与读出头）</text>
+  <text x="946" y="856" class="small">稠密投影 ≈ T·B·L·d² MAC；FP32 输出 4TBLd 字节；逻辑三值 ≠ 已压缩</text>
+  <text x="946" y="880" class="small">同一 U、θ 下 magnitude ≡ |signed|；独立训练后 U、掩码与梯度可不同</text>
+
+  <text x="946" y="906" class="head2">张量形状</text>
+  <rect x="946" y="920" width="558" height="176" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="962" y="944" class="mono">ids [B,64] long · valid_mask [B,64] bool</text>
+  <text x="962" y="968" class="mono">X [B,64,128]</text>
+  <text x="962" y="992" class="mono">U_emb, U_deep [4,B,64,128]</text>
+  <text x="962" y="1016" class="mono">S_emb, S_deep [4,B,64,128] ∈ {−1,0,1}</text>
+  <text x="962" y="1040" class="mono">池化 [4,B,128] → 拼接 [B,512]</text>
+  <text x="962" y="1064" class="mono">logits [B,2] · 每槽活动率 r̂_t [4]</text>
+  <text x="962" y="1086" class="small">B=64，L=64，T=4，d=128；PAD 位置恒 0</text>
+
+  <!-- ================= 底部：不变量 ================= -->
+
+  <rect x="70" y="1146" width="355" height="164" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="92" y="1178" class="kpi">① 无跨步状态</text>
+  <text x="92" y="1204" class="small">没有膜电位、积分、复位或泄漏；</text>
+  <text x="92" y="1226" class="small">时序差异只由 W_t 不同提供</text>
+  <text x="92" y="1250" class="small">t 是同一输入的编码槽，不是</text>
+  <text x="92" y="1272" class="small">token 下标；槽间不递归、不互注意</text>
+
+  <rect x="445" y="1146" width="355" height="164" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="467" y="1178" class="kpi">② PAD 恒为零</text>
+  <text x="467" y="1204" class="small">输出严格 0，不进阈值、损失、熵</text>
+  <text x="467" y="1226" class="small">与注意力键，也不进池化分母</text>
+  <text x="467" y="1250" class="small">编码梯度被切断；整条全 PAD 的</text>
+  <text x="467" y="1272" class="small">样本在入口处被拒绝</text>
+
+  <rect x="820" y="1146" width="355" height="164" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="842" y="1178" class="kpi">③ 诊断只读</text>
+  <text x="842" y="1204" class="small">diagnostics=True 另返计数与探针，</text>
+  <text x="842" y="1226" class="small">不改变前向输出与随机数状态</text>
+  <text x="842" y="1250" class="small">重复调用、槽重排后输出随之重排</text>
+  <text x="842" y="1272" class="small">非有限输入显式失败，不静默吞掉</text>
+
+  <rect x="1195" y="1146" width="355" height="164" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="1217" y="1178" class="kpi">④ 三值是约束，不是位宽</text>
+  <text x="1217" y="1204" class="small">逻辑 ±1 未做位打包；FP32 物化</text>
+  <text x="1217" y="1226" class="small">输出为 4TBLd 字节</text>
+  <text x="1217" y="1250" class="small">符号固定后旋转不再可吸收，故为</text>
+  <text x="1217" y="1272" class="small">依赖坐标系的量化约束；不推加速/能耗</text>
+</svg>

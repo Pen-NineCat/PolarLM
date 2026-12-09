@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" width="1040" height="400" role="img" aria-labelledby="title desc">
+<title id="title">PE8X internal learning curves</title>
+<desc id="desc">Ten seed means from each training domain’s own internal validation split, not external results.</desc>
+<rect width="1040" height="400" fill="white"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#173047">
+<text x="40.00" y="38.00" font-size="25" font-weight="700">PE8X  /  Internal validation during training</text>
+<text x="40.00" y="64.00" font-size="14" fill="#495c71">Mean accuracy across 10 paired seeds • 4,000 validation items within each domain</text>
+<text x="82.00" y="106.00" font-size="17" font-weight="600">SST-2 train → SST-2 internal</text>
+<line x1="82.00" y1="310.00" x2="447.00" y2="310.00" stroke="#dfe7ed" stroke-width="1"/>
+<text x="72.00" y="314.00" font-size="13" text-anchor="end" fill="#495c71">75%</text>
+<line x1="82.00" y1="252.00" x2="447.00" y2="252.00" stroke="#dfe7ed" stroke-width="1"/>
+<text x="72.00" y="256.00" font-size="13" text-anchor="end" fill="#495c71">80%</text>
+<line x1="82.00" y1="194.00" x2="447.00" y2="194.00" stroke="#dfe7ed" stroke-width="1"/>
+<text x="72.00" y="198.00" font-size="13" text-anchor="end" fill="#495c71">85%</text>
+<line x1="82.00" y1="136.00" x2="447.00" y2="136.00" stroke="#dfe7ed" stroke-width="1"/>
+<text x="72.00" y="140.00" font-size="13" text-anchor="end" fill="#495c71">90%</text>
+<text x="82.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">1</text>
+<text x="154.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">2</text>
+<text x="226.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">3</text>
+<text x="298.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">4</text>
+<text x="370.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">5</text>
+<text x="442.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">6</text>
+<polyline points="82.00,239.12 154.00,189.53 226.00,172.48 298.00,162.48 370.00,157.66 442.00,155.92" fill="none" stroke="#a34116" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="82.00" cy="239.12" r="3.2" fill="#a34116"><title>MB epoch 1: 81.11%</title></circle>
+<circle cx="154.00" cy="189.53" r="3.2" fill="#a34116"><title>MB epoch 2: 85.39%</title></circle>
+<circle cx="226.00" cy="172.48" r="3.2" fill="#a34116"><title>MB epoch 3: 86.85%</title></circle>
+<circle cx="298.00" cy="162.48" r="3.2" fill="#a34116"><title>MB epoch 4: 87.72%</title></circle>
+<circle cx="370.00" cy="157.66" r="3.2" fill="#a34116"><title>MB epoch 5: 88.13%</title></circle>
+<circle cx="442.00" cy="155.92" r="3.2" fill="#a34116"><title>MB epoch 6: 88.28%</title></circle>
+<polyline points="82.00,249.91 154.00,193.36 226.00,175.61 298.00,168.13 370.00,163.29 442.00,159.11" fill="none" stroke="#135c9c" stroke-width="2.5"/>
+<circle cx="82.00" cy="249.91" r="3.2" fill="#135c9c"><title>SB epoch 1: 80.18%</title></circle>
+<circle cx="154.00" cy="193.36" r="3.2" fill="#135c9c"><title>SB epoch 2: 85.05%</title></circle>
+<circle cx="226.00" cy="175.61" r="3.2" fill="#135c9c"><title>SB epoch 3: 86.59%</title></circle>
+<circle cx="298.00" cy="168.13" r="3.2" fill="#135c9c"><title>SB epoch 4: 87.23%</title></circle>
+<circle cx="370.00" cy="163.29" r="3.2" fill="#135c9c"><title>SB epoch 5: 87.65%</title></circle>
+<circle cx="442.00" cy="159.11" r="3.2" fill="#135c9c"><title>SB epoch 6: 88.01%</title></circle>
+<text x="262.00" y="352.00" font-size="13" text-anchor="middle" fill="#495c71">Epoch</text>
+<text x="575.00" y="106.00" font-size="17" font-weight="600">Amazon train → Amazon internal</text>
+<line x1="575.00" y1="310.00" x2="940.00" y2="310.00" stroke="#dfe7ed" stroke-width="1"/>
+<text x="565.00" y="314.00" font-size="13" text-anchor="end" fill="#495c71">75%</text>
+<line x1="575.00" y1="252.00" x2="940.00" y2="252.00" stroke="#dfe7ed" stroke-width="1"/>
+<text x="565.00" y="256.00" font-size="13" text-anchor="end" fill="#495c71">80%</text>
+<line x1="575.00" y1="194.00" x2="940.00" y2="194.00" stroke="#dfe7ed" stroke-width="1"/>
+<text x="565.00" y="198.00" font-size="13" text-anchor="end" fill="#495c71">85%</text>
+<line x1="575.00" y1="136.00" x2="940.00" y2="136.00" stroke="#dfe7ed" stroke-width="1"/>
+<text x="565.00" y="140.00" font-size="13" text-anchor="end" fill="#495c71">90%</text>
+<text x="575.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">1</text>
+<text x="647.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">2</text>
+<text x="719.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">3</text>
+<text x="791.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">4</text>
+<text x="863.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">5</text>
+<text x="935.00" y="332.00" font-size="13" text-anchor="middle" fill="#495c71">6</text>
+<polyline points="575.00,246.49 647.00,233.24 719.00,231.38 791.00,235.30 863.00,241.88 935.00,244.98" fill="none" stroke="#a34116" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="575.00" cy="246.49" r="3.2" fill="#a34116"><title>MB epoch 1: 80.47%</title></circle>
+<circle cx="647.00" cy="233.24" r="3.2" fill="#a34116"><title>MB epoch 2: 81.62%</title></circle>
+<circle cx="719.00" cy="231.38" r="3.2" fill="#a34116"><title>MB epoch 3: 81.78%</title></circle>
+<circle cx="791.00" cy="235.30" r="3.2" fill="#a34116"><title>MB epoch 4: 81.44%</title></circle>
+<circle cx="863.00" cy="241.88" r="3.2" fill="#a34116"><title>MB epoch 5: 80.87%</title></circle>
+<circle cx="935.00" cy="244.98" r="3.2" fill="#a34116"><title>MB epoch 6: 80.60%</title></circle>
+<polyline points="575.00,251.36 647.00,236.25 719.00,232.22 791.00,236.08 863.00,239.94 935.00,246.49" fill="none" stroke="#135c9c" stroke-width="2.5"/>
+<circle cx="575.00" cy="251.36" r="3.2" fill="#135c9c"><title>SB epoch 1: 80.05%</title></circle>
+<circle cx="647.00" cy="236.25" r="3.2" fill="#135c9c"><title>SB epoch 2: 81.36%</title></circle>
+<circle cx="719.00" cy="232.22" r="3.2" fill="#135c9c"><title>SB epoch 3: 81.70%</title></circle>
+<circle cx="791.00" cy="236.08" r="3.2" fill="#135c9c"><title>SB epoch 4: 81.37%</title></circle>
+<circle cx="863.00" cy="239.94" r="3.2" fill="#135c9c"><title>SB epoch 5: 81.04%</title></circle>
+<circle cx="935.00" cy="246.49" r="3.2" fill="#135c9c"><title>SB epoch 6: 80.47%</title></circle>
+<text x="755.00" y="352.00" font-size="13" text-anchor="middle" fill="#495c71">Epoch</text>
+<line x1="82.00" y1="377.00" x2="108.00" y2="377.00" stroke="#a34116" stroke-width="3"/>
+<text x="116.00" y="382.00" font-size="13">MB folded</text>
+<line x1="242.00" y1="377.00" x2="268.00" y2="377.00" stroke="#135c9c" stroke-width="3"/>
+<text x="276.00" y="382.00" font-size="13">SB signed</text>
+<text x="955.00" y="382.00" font-size="13" text-anchor="end" fill="#495c71">Different validation texts; not a shared test panel.</text>
+</g></svg>

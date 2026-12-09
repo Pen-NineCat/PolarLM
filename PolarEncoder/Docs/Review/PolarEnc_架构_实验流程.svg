@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1420" width="1600" height="1420">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .ttl   {fill:#0f172a;font-size:31px;font-weight:700}
+      .sub   {fill:#64748b;font-size:14.5px}
+      .sec   {fill:#0f172a;font-size:16px;font-weight:700}
+      .head  {fill:#0f172a;font-size:14px;font-weight:600}
+      .body  {fill:#334155;font-size:12.5px}
+      .small {fill:#64748b;font-size:12px}
+      .mono  {fill:#0f172a;font-size:12px;font-family:'Consolas','Cascadia Mono',monospace}
+      .kpi   {fill:#0f172a;font-size:21px;font-weight:700}
+      .cap   {fill:#475569;font-size:12.5px;font-weight:600}
+      .arrow {stroke:#94a3b8;stroke-width:1.7;fill:none}
+      .line  {stroke:#e2e8f0;stroke-width:1}
+      .ok    {fill:#15803d;font-size:15px;font-weight:700}
+      .no    {fill:#cbd5e1;font-size:15px;font-weight:700}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1420" fill="#ffffff"/>
+
+  <text x="70" y="56" class="ttl">PolarEnc 实验流水线、数据隔离与判据</text>
+  <text x="70" y="86" class="sub">五个阶段串行准入 · 留出只在冻结矩阵校验通过后由独立入口打开 · 所有结论按预先登记的 ±0.5 pp 实用界判定</text>
+
+  <!-- ================= A. 阶段链 ================= -->
+  <text x="70" y="128" class="sec">A · 阶段链：每个阶段的输出是下一阶段的准入条件</text>
+
+  <!-- PE0 -->
+  <rect x="70" y="146" width="330" height="226" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="92" y="176" class="head">PE0 · 合成与工程验收</text>
+  <text x="378" y="176" class="mono" text-anchor="end">40 项</text>
+  <text x="92" y="202" class="body">算子边界、代理梯度符号、PAD、</text>
+  <text x="92" y="224" class="body">绑阈值归约、固定投影探针、</text>
+  <text x="92" y="246" class="body">原子写与中断恢复一致性</text>
+  <line x1="92" y1="262" x2="378" y2="262" class="line"/>
+  <text x="92" y="284" class="small">不接触任何真实留出样本；</text>
+  <text x="92" y="306" class="small">留出流程只用合成归档夹具</text>
+  <rect x="92" y="322" width="286" height="34" rx="8" fill="#dcfce7"/>
+  <text x="104" y="344" class="cap" style="fill:#15803d">通过 · 才允许进入语言任务</text>
+
+  <!-- PE1 -->
+  <rect x="430" y="146" width="330" height="226" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="452" y="176" class="head">PE1 · 语言任务 pilot</text>
+  <text x="738" y="176" class="mono" text-anchor="end">18 单元</text>
+  <text x="452" y="202" class="body">种子 100/101 × 三臂 × 三档 λ，</text>
+  <text x="452" y="224" class="body">各 4 轮；按活动率与双尾暴露</text>
+  <text x="452" y="246" class="body">准入，不按领先准确率选档</text>
+  <line x1="452" y1="262" x2="738" y2="262" class="line"/>
+  <text x="452" y="284" class="small">λ=0.01 深层 24/24 臂超率；</text>
+  <text x="452" y="306" class="small">λ=0.05 深层仍超率</text>
+  <rect x="452" y="322" width="286" height="34" rx="8" fill="#dcfce7"/>
+  <text x="464" y="344" class="cap" style="fill:#15803d">λ=0.20 第一档全面达标</text>
+
+  <!-- PE2/PE3 -->
+  <rect x="790" y="146" width="330" height="226" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="812" y="176" class="head">PE2 · PE3 联合正式矩阵</text>
+  <text x="1098" y="176" class="mono" text-anchor="end">50 单元</text>
+  <text x="812" y="202" class="body">种子 0–9 × 五臂 × 6 轮，一次</text>
+  <text x="812" y="224" class="body">冻结；主对比 SB−MB 与 SB−BS</text>
+  <text x="812" y="246" class="body">共用同一留出与同一批模型</text>
+  <line x1="812" y1="262" x2="1098" y2="262" class="line"/>
+  <text x="812" y="284" class="small">两项主对比均未建立实用优势、</text>
+  <text x="812" y="306" class="small">反向优势或 ±0.5 pp 内等效</text>
+  <rect x="812" y="322" width="286" height="34" rx="8" fill="#fef3c7"/>
+  <text x="824" y="344" class="cap" style="fill:#b45309">未定 · 区间跨越整个等效带</text>
+
+  <!-- PE4 -->
+  <rect x="1150" y="146" width="330" height="226" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="1172" y="176" class="head">PE4 / PE4-L · 冻结码判别</text>
+  <text x="1458" y="176" class="mono" text-anchor="end">30 + 6 单元</text>
+  <text x="1172" y="202" class="body">同一冻结 SB 前缀，事件位置</text>
+  <text x="1172" y="224" class="body">不变，只让新下游重训；长训练</text>
+  <text x="1172" y="246" class="body">续到第 24 轮作诊断</text>
+  <line x1="1172" y1="262" x2="1458" y2="262" class="line"/>
+  <text x="1172" y="284" class="small">IMDb 前缀主对比 +4.884 pp，</text>
+  <text x="1172" y="306" class="small">长训练后仍有 +3.875 pp</text>
+  <rect x="1172" y="322" width="286" height="34" rx="8" fill="#fee2e2"/>
+  <text x="1184" y="344" class="cap" style="fill:#b91c1c">六轮预算内不可补偿</text>
+
+  <path d="M402,259 L428,259" class="arrow" marker-end="url(#ar2)"/>
+  <path d="M762,259 L788,259" class="arrow" marker-end="url(#ar2)"/>
+  <path d="M1122,259 L1148,259" class="arrow" marker-end="url(#ar2)"/>
+  <text x="415" y="240" class="small" text-anchor="middle">准入</text>
+  <text x="775" y="240" class="small" text-anchor="middle">准入</text>
+  <text x="1135" y="240" class="small" text-anchor="middle">冻结前缀</text>
+
+  <!-- ================= B. 数据隔离矩阵 ================= -->
+  <text x="70" y="418" class="sec">B · 数据隔离：哪一段代码可以读哪一份数据</text>
+
+  <rect x="70" y="436" width="1440" height="286" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- 列表头 -->
+  <rect x="70" y="436" width="1440" height="64" rx="12" fill="#f1f5f9"/>
+  <rect x="70" y="480" width="1440" height="20" fill="#f1f5f9"/>
+  <text x="92" y="466" class="head">数据源 · 唯一用途</text>
+  <text x="432" y="464" class="small" font-weight="600">pilot.py</text>
+  <text x="432" y="484" class="small">PE1</text>
+  <text x="644" y="464" class="small" font-weight="600">formal.py</text>
+  <text x="644" y="484" class="small">PE2 · PE3</text>
+  <text x="856" y="464" class="small" font-weight="600">holdout.py</text>
+  <text x="856" y="484" class="small">留出评估</text>
+  <text x="1068" y="464" class="small" font-weight="600">frozen_probe.py</text>
+  <text x="1068" y="484" class="small">PE4 训练</text>
+  <text x="1280" y="464" class="small" font-weight="600">frozen_probe_eval /</text>
+  <text x="1280" y="484" class="small">long_panel · PE4 评估</text>
+
+  <!-- 行 1：train.tsv -->
+  <rect x="70" y="500" width="1440" height="70" fill="#ffffff"/>
+  <text x="92" y="530" class="head">SST-2 train.tsv（官方，67,349 行）</text>
+  <text x="92" y="552" class="small">唯一的拟合来源；SHA-256 与标签计数在入口校验</text>
+  <text x="432" y="543" class="ok">●</text>
+  <text x="644" y="543" class="ok">●</text>
+  <text x="856" y="543" class="ok">●</text>
+  <text x="1068" y="543" class="ok">●</text>
+  <text x="1280" y="543" class="ok">●</text>
+  <text x="432" y="562" class="small">训练 + 校准</text>
+  <text x="644" y="562" class="small">训练 + 校准</text>
+  <text x="856" y="562" class="small">只读 ID 做重叠</text>
+  <text x="1068" y="562" class="small">word 词表 + 训练</text>
+  <text x="1280" y="562" class="small">词表 + 重叠核对</text>
+  <line x1="70" y1="570" x2="1510" y2="570" class="line"/>
+
+  <!-- 行 2：dev.tsv -->
+  <rect x="70" y="570" width="1440" height="70" fill="#ffffff"/>
+  <text x="92" y="600" class="head">SST-2 dev.tsv（官方留出，872 条）</text>
+  <text x="92" y="622" class="small">一次性；不在训练、调参、选模、校准中出现</text>
+  <text x="432" y="613" class="no">○</text>
+  <text x="644" y="613" class="no">○</text>
+  <text x="856" y="613" class="ok">●</text>
+  <text x="1068" y="613" class="no">○</text>
+  <text x="1280" y="613" class="no">○</text>
+  <text x="856" y="632" class="small">校验 50 份 checkpoint 后才打开 ZIP</text>
+  <line x1="70" y1="640" x2="1510" y2="640" class="line"/>
+
+  <!-- 行 3：IMDb -->
+  <rect x="70" y="640" width="1440" height="70" fill="#ffffff"/>
+  <text x="92" y="670" class="head">Stanford IMDb v1.0（跨域新面板）</text>
+  <text x="92" y="692" class="small">test 与 train 面板各 25,000 条，只用影评前 64 token</text>
+  <text x="432" y="683" class="no">○</text>
+  <text x="644" y="683" class="no">○</text>
+  <text x="856" y="683" class="no">○</text>
+  <text x="1068" y="683" class="no">○</text>
+  <text x="1280" y="683" class="ok">●</text>
+  <text x="1280" y="702" class="small">训练期完全不解析压缩包</text>
+
+  <text x="92" y="710" class="small">● 可读　○ 不可读</text>
+
+  <!-- ================= C. 执行与恢复 ================= -->
+  <text x="70" y="770" class="sec">C · 执行与可恢复性：一个运行目录一个写入者，一次提交一个原子文件</text>
+
+  <rect x="70" y="788" width="1440" height="242" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <!-- 流程 -->
+  <rect x="92" y="836" width="150" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="167" y="862" class="head" text-anchor="middle">CLI 入口</text>
+  <text x="167" y="884" class="small" text-anchor="middle">train / pilot / evaluate</text>
+
+  <path d="M242,867 L276,867" class="arrow" marker-end="url(#ar2)"/>
+
+  <rect x="276" y="836" width="150" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="351" y="862" class="head" text-anchor="middle">目录写锁</text>
+  <text x="351" y="884" class="small" text-anchor="middle">.writer.lock · OS 持有</text>
+
+  <path d="M426,867 L460,867" class="arrow" marker-end="url(#ar2)"/>
+
+  <rect x="460" y="836" width="150" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="535" y="862" class="head" text-anchor="middle">冻结清单</text>
+  <text x="535" y="884" class="small" text-anchor="middle">plan.json · identity</text>
+
+  <path d="M610,867 L644,867" class="arrow" marker-end="url(#ar2)"/>
+
+  <rect x="644" y="836" width="150" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="719" y="862" class="head" text-anchor="middle">训练循环</text>
+  <text x="719" y="884" class="small" text-anchor="middle">batch → 梯度 → step</text>
+
+  <path d="M794,867 L828,867" class="arrow" marker-end="url(#ar2)"/>
+
+  <rect x="828" y="836" width="150" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="903" y="862" class="head" text-anchor="middle">机制审计</text>
+  <text x="903" y="884" class="small" text-anchor="middle">audit.json</text>
+
+  <path d="M978,867 L1012,867" class="arrow" marker-end="url(#ar2)"/>
+
+  <rect x="1012" y="836" width="150" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1087" y="862" class="head" text-anchor="middle">重放诊断</text>
+  <text x="1087" y="884" class="small" text-anchor="middle">replay-*.json</text>
+
+  <path d="M1162,867 L1196,867" class="arrow" marker-end="url(#ar2)"/>
+
+  <rect x="1196" y="836" width="292" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1342" y="862" class="head" text-anchor="middle">留出 / 外部评估（隔离进程）</text>
+  <text x="1342" y="884" class="small" text-anchor="middle">holdout/summary.json</text>
+
+  <!-- 中断来源 -->
+  <text x="92" y="936" class="head">中断与恢复</text>
+  <rect x="92" y="950" width="300" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="106" y="974" class="small">Ctrl+C / SIGTERM / SIGBREAK</text>
+  <text x="106" y="996" class="small">目录内 pause.request、--minutes 时间片</text>
+
+  <rect x="412" y="950" width="300" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="426" y="974" class="small">信号只置标志位，不打断优化步</text>
+  <text x="426" y="996" class="small">在安全边界提交后返回 paused</text>
+
+  <rect x="732" y="950" width="360" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="746" y="974" class="small">resume.pt 原子替换：模型、优化器、RNG、</text>
+  <text x="746" y="996" class="small">批次光标、历史、最早最佳权重 同一文件</text>
+
+  <rect x="1112" y="950" width="376" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="1126" y="974" class="small">续跑前重算 config / 代码 / 数据 / 设备</text>
+  <text x="1126" y="996" class="small">哈希：任一不符即拒绝，改协议只能开新目录</text>
+
+  <!-- ================= D. 判据 ================= -->
+  <text x="70" y="1086" class="sec">D · 判据与结论口径：先删掉不能说的话，再报告数字</text>
+
+  <rect x="70" y="1104" width="340" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="92" y="1136" class="kpi">±0.5 pp</text>
+  <text x="92" y="1162" class="head">实用差异界 δ</text>
+  <text x="92" y="1186" class="body">双侧 95% 配对 t 区间（df=9，种子 0–9）；</text>
+  <text x="92" y="1208" class="body">区间描述固定留出集上的训练种子波动，</text>
+  <text x="92" y="1230" class="body">不把样本条数当独立重复</text>
+
+  <rect x="440" y="1104" width="340" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="462" y="1136" class="head">四种判决</text>
+  <text x="462" y="1164" class="body">下界 &gt; +δ　→ 实用优势</text>
+  <text x="462" y="1188" class="body">上界 &lt; −δ　→ 反向优势</text>
+  <text x="462" y="1212" class="body">整段落在 (−δ, +δ) → 近似等效</text>
+  <text x="462" y="1236" class="body">其余 → 未定（本次两项主对比）</text>
+
+  <rect x="810" y="1104" width="340" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="832" y="1136" class="head">机制审计门槛（逐种子、逐步）</text>
+  <text x="832" y="1164" class="body">活动率 r_t ∈ [0.17, 0.23]；同槽臂间差 ≤ 3 pp</text>
+  <text x="832" y="1188" class="body">每尾 ≥ 0.5% 事件；负尾占事件 10%–90%</text>
+  <text x="832" y="1212" class="body">各臂参数数一致；二值基线高出多数类 5 pp</text>
+  <text x="832" y="1236" class="body">未过审计：如实标为对照不足，不作强机制结论</text>
+
+  <rect x="1180" y="1104" width="330" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="1202" y="1136" class="head">明确不主张的内容</text>
+  <text x="1202" y="1164" class="body">符号保留了语义或负相关</text>
+  <text x="1202" y="1188" class="body">三值带来位宽压缩、加速或省能</text>
+  <text x="1202" y="1212" class="body">计时可作为速度或吞吐证据</text>
+  <text x="1202" y="1236" class="body">公开留出是新盲测基准或跨语料复现</text>
+
+  <text x="70" y="1292" class="sub">机制依赖与性能收益是两件事：PE2/PE3 中打乱符号使旧下游掉约 39 pp，说明模型依赖原符号码型；但等参重训的 SB−MB 未建立收益，两者不可互相替代。</text>
+  <text x="70" y="1320" class="sub">PE4 把这两者拆开：固定编码器与事件位置、只让新下游适应，才在 IMDb 前缀上得到 +4.884 pp；该结论限定于当前读出、六轮预算与跨域面板。</text>
+  <text x="70" y="1348" class="sub">证据分级：合成验收（算子可用）→ 暴露审计（现象可测）→ 配对重训（任务效应）→ 冻结码判别（表征可利用性）。上一级从不替代下一级。</text>
+  <text x="70" y="1376" class="sub">实现入口：polarenc/model.py（算子与骨干）、data.py（切分）、runner.py（训练与续跑）、pilot.py / formal.py / holdout.py / frozen_probe*.py（各阶段）。</text>
+</svg>

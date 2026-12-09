@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="974" height="589" viewBox="0 0 974 589" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">PE9: Freeze × representation</title>
+<desc id="figure-description">Four arm means, ten paired seed interactions and 95% intervals for best and final checkpoints. Reference lines mark zero and the ±0.5 pp practical margin.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, sans-serif" font-size="12" fill="#172535">
+<text x="28.00" y="31.00" font-size="23" font-weight="700">PE9: Freeze × representation</text>
+<text x="28.00" y="54.00" fill="#4b5b70">Frozen → unfrozen compares treatments, not successive checkpoints.</text>
+<text x="28.00" y="87.00" font-size="16" font-weight="700">Four-arm mean accuracy (%)</text>
+<text x="531.00" y="87.00" font-size="16" font-weight="700">Paired interaction (pp)</text>
+<line x1="28.00" y1="105.00" x2="50.00" y2="105.00" stroke="#145d9c" stroke-width="2.4"/>
+<text x="57.00" y="109.00" fill="#145d9c">Sign retained</text>
+<line x1="153.00" y1="105.00" x2="175.00" y2="105.00" stroke="#a33e16" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="182.00" y="109.00" fill="#a33e16">Sign folded</text>
+<text x="531.00" y="109.00" fill="#4b5b70">Folded gain minus retained gain.</text>
+<g data-checkpoint="best">
+<text x="28.00" y="150.00" font-size="14" font-weight="700">Best checkpoint · primary</text>
+<line x1="72.00" y1="295.70" x2="484.00" y2="295.70" stroke="#e2e8ef"/>
+<text x="62.00" y="299.70" text-anchor="end" fill="#4b5b70">62</text>
+<line x1="72.00" y1="255.82" x2="484.00" y2="255.82" stroke="#e2e8ef"/>
+<text x="62.00" y="259.82" text-anchor="end" fill="#4b5b70">64</text>
+<line x1="72.00" y1="215.95" x2="484.00" y2="215.95" stroke="#e2e8ef"/>
+<text x="62.00" y="219.95" text-anchor="end" fill="#4b5b70">66</text>
+<text x="174.00" y="332.00" text-anchor="middle">Frozen</text>
+<text x="367.00" y="332.00" text-anchor="middle">Unfrozen</text>
+<line x1="174.00" y1="191.27" x2="367.00" y2="190.28" stroke="#145d9c" stroke-width="2.4"/>
+<line x1="174.00" y1="295.32" x2="367.00" y2="191.90" stroke="#a33e16" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle data-arm="FS" cx="174" cy="191.27" r="5.5" fill="white" stroke="#145d9c" stroke-width="2"/>
+<text x="162.00" y="195.27" text-anchor="end" fill="#145d9c">FS 67.24%</text>
+<circle data-arm="FA" cx="174" cy="295.32" r="3.5" fill="#a33e16" stroke="#a33e16" stroke-width="2"/>
+<text x="162.00" y="299.32" text-anchor="end" fill="#a33e16">FA 62.02%</text>
+<circle data-arm="US" cx="367" cy="190.28" r="5.5" fill="white" stroke="#145d9c" stroke-width="2"/>
+<text x="379.00" y="187.09" fill="#145d9c">US 67.29%</text>
+<circle data-arm="UA" cx="367" cy="191.90" r="3.5" fill="#a33e16" stroke="#a33e16" stroke-width="2"/>
+<text x="379.00" y="203.09" fill="#a33e16">UA 67.21%</text>
+<text x="571.00" y="150.00" font-weight="600">Mean +5.14 pp · 95% CI [+3.53, +6.74] pp</text>
+<rect x="601.92" y="172" width="32.93" height="136" fill="#fbf3e3"/>
+<line x1="618.38" y1="172.00" x2="618.38" y2="308.00" stroke="#e2e8ef"/>
+<text x="618.38" y="328.00" text-anchor="middle" fill="#4b5b70">0</text>
+<line x1="783.05" y1="172.00" x2="783.05" y2="308.00" stroke="#e2e8ef"/>
+<text x="783.05" y="328.00" text-anchor="middle" fill="#4b5b70">5</text>
+<line x1="618.38" y1="172.00" x2="618.38" y2="308.00" stroke="#4b5b70" data-reference-pp="0"/>
+<line x1="601.92" y1="172.00" x2="601.92" y2="308.00" stroke="#8b5e14" stroke-dasharray="4 3" data-reference-pp="-0.5"/>
+<line x1="634.85" y1="172.00" x2="634.85" y2="308.00" stroke="#8b5e14" stroke-dasharray="4 3" data-reference-pp="0.5"/>
+<line x1="571.00" y1="308.00" x2="942.00" y2="308.00" stroke="#4b5b70"/>
+<line x1="734.72" y1="186.00" x2="840.45" y2="186.00" stroke="#172535" stroke-width="2.5" data-interval="95%"/>
+<line x1="734.72" y1="181.00" x2="734.72" y2="191.00" stroke="#172535" stroke-width="2"/>
+<line x1="840.45" y1="181.00" x2="840.45" y2="191.00" stroke="#172535" stroke-width="2"/>
+<rect data-mean="5.1375" x="783.58" y="182" width="8" height="8" fill="#172535" stroke="white"/>
+<text x="561.00" y="195.00" text-anchor="end" fill="#4b5b70">Seed</text>
+<text x="561.00" y="212.00" text-anchor="end" font-size="9" fill="#4b5b70">0</text>
+<circle data-seed="0" cx="749.71" cy="209" r="3.2" fill="#405986"><title>Seed 0: +3.99 pp</title></circle>
+<text x="561.00" y="222.00" text-anchor="end" font-size="9" fill="#4b5b70">1</text>
+<circle data-seed="1" cx="904.50" cy="219" r="3.2" fill="#405986"><title>Seed 1: +8.69 pp</title></circle>
+<text x="561.00" y="232.00" text-anchor="end" font-size="9" fill="#4b5b70">2</text>
+<circle data-seed="2" cx="781.82" cy="229" r="3.2" fill="#405986"><title>Seed 2: +4.96 pp</title></circle>
+<text x="561.00" y="242.00" text-anchor="end" font-size="9" fill="#4b5b70">3</text>
+<circle data-seed="3" cx="681.37" cy="239" r="3.2" fill="#405986"><title>Seed 3: +1.91 pp</title></circle>
+<text x="561.00" y="252.00" text-anchor="end" font-size="9" fill="#4b5b70">4</text>
+<circle data-seed="4" cx="807.34" cy="249" r="3.2" fill="#405986"><title>Seed 4: +5.74 pp</title></circle>
+<text x="561.00" y="262.00" text-anchor="end" font-size="9" fill="#4b5b70">5</text>
+<circle data-seed="5" cx="715.54" cy="259" r="3.2" fill="#405986"><title>Seed 5: +2.95 pp</title></circle>
+<text x="561.00" y="272.00" text-anchor="end" font-size="9" fill="#4b5b70">6</text>
+<circle data-seed="6" cx="744.36" cy="269" r="3.2" fill="#405986"><title>Seed 6: +3.83 pp</title></circle>
+<text x="561.00" y="282.00" text-anchor="end" font-size="9" fill="#4b5b70">7</text>
+<circle data-seed="7" cx="867.45" cy="279" r="3.2" fill="#405986"><title>Seed 7: +7.56 pp</title></circle>
+<text x="561.00" y="292.00" text-anchor="end" font-size="9" fill="#4b5b70">8</text>
+<circle data-seed="8" cx="874.03" cy="289" r="3.2" fill="#405986"><title>Seed 8: +7.76 pp</title></circle>
+<text x="561.00" y="302.00" text-anchor="end" font-size="9" fill="#4b5b70">9</text>
+<circle data-seed="9" cx="749.71" cy="299" r="3.2" fill="#405986"><title>Seed 9: +3.99 pp</title></circle>
+</g>
+<g data-checkpoint="final">
+<text x="28.00" y="363.00" font-size="14" font-weight="700">Final checkpoint · sensitivity</text>
+<line x1="72.00" y1="508.70" x2="484.00" y2="508.70" stroke="#e2e8ef"/>
+<text x="62.00" y="512.70" text-anchor="end" fill="#4b5b70">62</text>
+<line x1="72.00" y1="468.82" x2="484.00" y2="468.82" stroke="#e2e8ef"/>
+<text x="62.00" y="472.82" text-anchor="end" fill="#4b5b70">64</text>
+<line x1="72.00" y1="428.95" x2="484.00" y2="428.95" stroke="#e2e8ef"/>
+<text x="62.00" y="432.95" text-anchor="end" fill="#4b5b70">66</text>
+<text x="174.00" y="545.00" text-anchor="middle">Frozen</text>
+<text x="367.00" y="545.00" text-anchor="middle">Unfrozen</text>
+<line x1="174.00" y1="402.68" x2="367.00" y2="405.89" stroke="#145d9c" stroke-width="2.4"/>
+<line x1="174.00" y1="508.32" x2="367.00" y2="405.99" stroke="#a33e16" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle data-arm="FS" cx="174" cy="402.68" r="5.5" fill="white" stroke="#145d9c" stroke-width="2"/>
+<text x="162.00" y="406.68" text-anchor="end" fill="#145d9c">FS 67.32%</text>
+<circle data-arm="FA" cx="174" cy="508.32" r="3.5" fill="#a33e16" stroke="#a33e16" stroke-width="2"/>
+<text x="162.00" y="512.32" text-anchor="end" fill="#a33e16">FA 62.02%</text>
+<circle data-arm="US" cx="367" cy="405.89" r="5.5" fill="white" stroke="#145d9c" stroke-width="2"/>
+<text x="379.00" y="401.94" fill="#145d9c">US 67.16%</text>
+<circle data-arm="UA" cx="367" cy="405.99" r="3.5" fill="#a33e16" stroke="#a33e16" stroke-width="2"/>
+<text x="379.00" y="417.94" fill="#a33e16">UA 67.15%</text>
+<text x="571.00" y="363.00" font-weight="600">Mean +5.29 pp · 95% CI [+3.62, +6.96] pp</text>
+<rect x="601.92" y="385" width="32.93" height="136" fill="#fbf3e3"/>
+<line x1="618.38" y1="385.00" x2="618.38" y2="521.00" stroke="#e2e8ef"/>
+<text x="618.38" y="541.00" text-anchor="middle" fill="#4b5b70">0</text>
+<line x1="783.05" y1="385.00" x2="783.05" y2="521.00" stroke="#e2e8ef"/>
+<text x="783.05" y="541.00" text-anchor="middle" fill="#4b5b70">5</text>
+<line x1="618.38" y1="385.00" x2="618.38" y2="521.00" stroke="#4b5b70" data-reference-pp="0"/>
+<line x1="601.92" y1="385.00" x2="601.92" y2="521.00" stroke="#8b5e14" stroke-dasharray="4 3" data-reference-pp="-0.5"/>
+<line x1="634.85" y1="385.00" x2="634.85" y2="521.00" stroke="#8b5e14" stroke-dasharray="4 3" data-reference-pp="0.5"/>
+<line x1="571.00" y1="521.00" x2="942.00" y2="521.00" stroke="#4b5b70"/>
+<line x1="737.73" y1="399.00" x2="847.72" y2="399.00" stroke="#172535" stroke-width="2.5" data-interval="95%"/>
+<line x1="737.73" y1="394.00" x2="737.73" y2="404.00" stroke="#172535" stroke-width="2"/>
+<line x1="847.72" y1="394.00" x2="847.72" y2="404.00" stroke="#172535" stroke-width="2"/>
+<rect data-mean="5.29375" x="788.73" y="395" width="8" height="8" fill="#172535" stroke="white"/>
+<text x="561.00" y="408.00" text-anchor="end" fill="#4b5b70">Seed</text>
+<text x="561.00" y="425.00" text-anchor="end" font-size="9" fill="#4b5b70">0</text>
+<circle data-seed="0" cx="802.81" cy="422" r="3.2" fill="#405986"><title>Seed 0: +5.60 pp</title></circle>
+<text x="561.00" y="435.00" text-anchor="end" font-size="9" fill="#4b5b70">1</text>
+<circle data-seed="1" cx="889.68" cy="432" r="3.2" fill="#405986"><title>Seed 1: +8.24 pp</title></circle>
+<text x="561.00" y="445.00" text-anchor="end" font-size="9" fill="#4b5b70">2</text>
+<circle data-seed="2" cx="781.82" cy="442" r="3.2" fill="#405986"><title>Seed 2: +4.96 pp</title></circle>
+<text x="561.00" y="455.00" text-anchor="end" font-size="9" fill="#4b5b70">3</text>
+<circle data-seed="3" cx="666.96" cy="452" r="3.2" fill="#405986"><title>Seed 3: +1.48 pp</title></circle>
+<text x="561.00" y="465.00" text-anchor="end" font-size="9" fill="#4b5b70">4</text>
+<circle data-seed="4" cx="782.64" cy="462" r="3.2" fill="#405986"><title>Seed 4: +4.99 pp</title></circle>
+<text x="561.00" y="475.00" text-anchor="end" font-size="9" fill="#4b5b70">5</text>
+<circle data-seed="5" cx="713.89" cy="472" r="3.2" fill="#405986"><title>Seed 5: +2.90 pp</title></circle>
+<text x="561.00" y="485.00" text-anchor="end" font-size="9" fill="#4b5b70">6</text>
+<circle data-seed="6" cx="792.52" cy="482" r="3.2" fill="#405986"><title>Seed 6: +5.29 pp</title></circle>
+<text x="561.00" y="495.00" text-anchor="end" font-size="9" fill="#4b5b70">7</text>
+<circle data-seed="7" cx="911.08" cy="492" r="3.2" fill="#405986"><title>Seed 7: +8.89 pp</title></circle>
+<text x="561.00" y="505.00" text-anchor="end" font-size="9" fill="#4b5b70">8</text>
+<circle data-seed="8" cx="853.86" cy="502" r="3.2" fill="#405986"><title>Seed 8: +7.15 pp</title></circle>
+<text x="561.00" y="515.00" text-anchor="end" font-size="9" fill="#4b5b70">9</text>
+<circle data-seed="9" cx="732.01" cy="512" r="3.2" fill="#405986"><title>Seed 9: +3.45 pp</title></circle>
+</g>
+<text x="531.00" y="570.00" fill="#4b5b70">Solid reference: zero · Dashed references: ±0.5 pp practical margin</text>
+</g></svg>

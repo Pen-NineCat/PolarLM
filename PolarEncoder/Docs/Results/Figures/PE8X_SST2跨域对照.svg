@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="626" viewBox="0 0 1160 626" role="img" aria-labelledby="title desc">
+<title id="title">PE8X exploratory evaluation on the fixed SST-2 dev target</title>
+<desc id="desc">Four mean positive-class recalls and paired contrasts at the selected and final checkpoints. Both training sources use the same previously revealed SST-2 dev target, not a new blind test. Intervals reflect paired-seed variation on this target.</desc>
+<rect width="1160" height="626" fill="#fff"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#173047">
+<text x="40.00" y="33.00" font-size="12" fill="#135c9c" font-weight="700" text-anchor="start">PE8X  /  EXPLORATORY EVALUATION</text>
+<text x="40.00" y="67.00" font-size="28" fill="#173047" font-weight="700" text-anchor="start">Training source on a fixed SST-2 dev target</text>
+<text x="40.00" y="94.00" font-size="15" fill="#495c71" font-weight="400" text-anchor="start">Amazon train vs SST-2 train • Same, previously revealed SST-2 dev split; not a new blind test.</text>
+<rect x="40" y="116" width="534" height="442" rx="9" fill="#fff" stroke="#dce4eb"/>
+<rect x="586" y="116" width="534" height="442" rx="9" fill="#fff" stroke="#dce4eb"/>
+<text x="60.00" y="146.00" font-size="18" fill="#173047" font-weight="700" text-anchor="start">Positive-class recall</text>
+<text x="60.00" y="169.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="start">Mean across seeds (%) • MB folded, SB signed</text>
+<line x1="205.00" y1="210.00" x2="205.00" y2="544.00" stroke="#e5ebf0" stroke-width="1"/>
+<text x="205.00" y="201.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="middle">0%</text>
+<line x1="270.75" y1="210.00" x2="270.75" y2="544.00" stroke="#e5ebf0" stroke-width="1"/>
+<text x="270.75" y="201.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="middle">25%</text>
+<line x1="336.50" y1="210.00" x2="336.50" y2="544.00" stroke="#e5ebf0" stroke-width="1"/>
+<text x="336.50" y="201.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="middle">50%</text>
+<line x1="402.25" y1="210.00" x2="402.25" y2="544.00" stroke="#e5ebf0" stroke-width="1"/>
+<text x="402.25" y="201.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="middle">75%</text>
+<line x1="468.00" y1="210.00" x2="468.00" y2="544.00" stroke="#e5ebf0" stroke-width="1"/>
+<text x="468.00" y="201.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="middle">100%</text>
+<text x="606.00" y="146.00" font-size="18" fill="#173047" font-weight="700" text-anchor="start">Paired contrasts</text>
+<text x="606.00" y="169.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="start">Mean [95% CI] in percentage points (pp)</text>
+<rect x="820.14" y="210" width="61.71" height="334" fill="#eef4f5"/>
+<line x1="743.00" y1="210.00" x2="743.00" y2="544.00" stroke="#e5ebf0" stroke-width="1" data-tick-pp="-7"/>
+<text x="743.00" y="201.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="middle">−7</text>
+<line x1="851.00" y1="210.00" x2="851.00" y2="544.00" stroke="#8797a6" stroke-width="1" data-tick-pp="0"/>
+<text x="851.00" y="201.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="middle">0</text>
+<line x1="959.00" y1="210.00" x2="959.00" y2="544.00" stroke="#e5ebf0" stroke-width="1" data-tick-pp="7"/>
+<text x="959.00" y="201.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="middle">+7</text>
+<line x1="820.14" y1="210.00" x2="820.14" y2="544.00" stroke="#4c7b82" stroke-width="1" stroke-dasharray="4 3" data-guide-pp="-2"/>
+<line x1="881.86" y1="210.00" x2="881.86" y2="544.00" stroke="#4c7b82" stroke-width="1" stroke-dasharray="4 3" data-guide-pp="2"/>
+<g data-stage="best">
+<text x="60.00" y="234.00" font-size="15" fill="#173047" font-weight="700" text-anchor="start">Selected checkpoint</text>
+<text x="606.00" y="234.00" font-size="15" fill="#173047" font-weight="700" text-anchor="start">Selected checkpoint</text>
+<g data-cell="amazon/MB">
+<text x="60.00" y="265.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">Amazon train · MB</text>
+<line x1="205.00" y1="261.00" x2="468.00" y2="261.00" stroke="#e5ebf0" stroke-width="1"/>
+<circle cx="412.08" cy="261.00" r="4.5" fill="#a34116"/>
+<text x="553.00" y="265.00" font-size="13" fill="#173047" font-weight="600" text-anchor="end">78.74%</text>
+</g>
+<g data-cell="amazon/SB">
+<text x="60.00" y="294.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">Amazon train · SB</text>
+<line x1="205.00" y1="290.00" x2="468.00" y2="290.00" stroke="#e5ebf0" stroke-width="1"/>
+<circle cx="413.50" cy="290.00" r="4.5" fill="#135c9c"/>
+<text x="553.00" y="294.00" font-size="13" fill="#173047" font-weight="600" text-anchor="end">79.28%</text>
+</g>
+<g data-cell="sst2/MB">
+<text x="60.00" y="323.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">SST-2 train · MB</text>
+<line x1="205.00" y1="319.00" x2="468.00" y2="319.00" stroke="#e5ebf0" stroke-width="1"/>
+<circle cx="412.44" cy="319.00" r="4.5" fill="#a34116"/>
+<text x="553.00" y="323.00" font-size="13" fill="#173047" font-weight="600" text-anchor="end">78.87%</text>
+</g>
+<g data-cell="sst2/SB">
+<text x="60.00" y="352.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">SST-2 train · SB</text>
+<line x1="205.00" y1="348.00" x2="468.00" y2="348.00" stroke="#e5ebf0" stroke-width="1"/>
+<circle cx="416.35" cy="348.00" r="4.5" fill="#135c9c"/>
+<text x="553.00" y="352.00" font-size="13" fill="#173047" font-weight="600" text-anchor="end">80.36%</text>
+</g>
+<g data-contrast="amazon-gap">
+<text x="606.00" y="277.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">Amazon SB − MB</text>
+<line x1="809.59" y1="273.00" x2="909.09" y2="273.00" stroke="#135c9c" stroke-width="2" class="confidence-interval"/>
+<line x1="809.59" y1="268.00" x2="809.59" y2="278.00" stroke="#135c9c" stroke-width="2"/>
+<line x1="909.09" y1="268.00" x2="909.09" y2="278.00" stroke="#135c9c" stroke-width="2"/>
+<circle cx="859.34" cy="273.00" r="4.5" fill="#135c9c"/>
+<text x="974.00" y="277.00" font-size="12" fill="#135c9c" font-weight="400" text-anchor="start">+0.54 [−2.68, +3.76]</text>
+</g>
+<g data-contrast="interaction">
+<text x="606.00" y="342.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">Interaction</text>
+<line x1="767.17" y1="338.00" x2="905.64" y2="338.00" stroke="#623784" stroke-width="2" class="confidence-interval"/>
+<line x1="767.17" y1="333.00" x2="767.17" y2="343.00" stroke="#623784" stroke-width="2"/>
+<line x1="905.64" y1="333.00" x2="905.64" y2="343.00" stroke="#623784" stroke-width="2"/>
+<circle cx="836.41" cy="338.00" r="4.5" fill="#623784"/>
+<text x="974.00" y="342.00" font-size="12" fill="#623784" font-weight="400" text-anchor="start">−0.95 [−5.43, +3.54]</text>
+</g>
+</g>
+<g data-stage="final">
+<text x="60.00" y="408.00" font-size="15" fill="#173047" font-weight="700" text-anchor="start">Final checkpoint (epoch 6)</text>
+<text x="606.00" y="408.00" font-size="15" fill="#173047" font-weight="700" text-anchor="start">Final checkpoint (epoch 6)</text>
+<g data-cell="amazon/MB">
+<text x="60.00" y="439.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">Amazon train · MB</text>
+<line x1="205.00" y1="435.00" x2="468.00" y2="435.00" stroke="#e5ebf0" stroke-width="1"/>
+<circle cx="405.63" cy="435.00" r="4.5" fill="#a34116"/>
+<text x="553.00" y="439.00" font-size="13" fill="#173047" font-weight="600" text-anchor="end">76.28%</text>
+</g>
+<g data-cell="amazon/SB">
+<text x="60.00" y="468.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">Amazon train · SB</text>
+<line x1="205.00" y1="464.00" x2="468.00" y2="464.00" stroke="#e5ebf0" stroke-width="1"/>
+<circle cx="411.02" cy="464.00" r="4.5" fill="#135c9c"/>
+<text x="553.00" y="468.00" font-size="13" fill="#173047" font-weight="600" text-anchor="end">78.33%</text>
+</g>
+<g data-cell="sst2/MB">
+<text x="60.00" y="497.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">SST-2 train · MB</text>
+<line x1="205.00" y1="493.00" x2="468.00" y2="493.00" stroke="#e5ebf0" stroke-width="1"/>
+<circle cx="411.14" cy="493.00" r="4.5" fill="#a34116"/>
+<text x="553.00" y="497.00" font-size="13" fill="#173047" font-weight="600" text-anchor="end">78.38%</text>
+</g>
+<g data-cell="sst2/SB">
+<text x="60.00" y="526.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">SST-2 train · SB</text>
+<line x1="205.00" y1="522.00" x2="468.00" y2="522.00" stroke="#e5ebf0" stroke-width="1"/>
+<circle cx="413.62" cy="522.00" r="4.5" fill="#135c9c"/>
+<text x="553.00" y="526.00" font-size="13" fill="#173047" font-weight="600" text-anchor="end">79.32%</text>
+</g>
+<g data-contrast="amazon-gap">
+<text x="606.00" y="451.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">Amazon SB − MB</text>
+<line x1="826.39" y1="447.00" x2="938.85" y2="447.00" stroke="#135c9c" stroke-width="2" class="confidence-interval"/>
+<line x1="826.39" y1="442.00" x2="826.39" y2="452.00" stroke="#135c9c" stroke-width="2"/>
+<line x1="938.85" y1="442.00" x2="938.85" y2="452.00" stroke="#135c9c" stroke-width="2"/>
+<circle cx="882.62" cy="447.00" r="4.5" fill="#135c9c"/>
+<text x="974.00" y="451.00" font-size="12" fill="#135c9c" font-weight="400" text-anchor="start">+2.05 [−1.59, +5.69]</text>
+</g>
+<g data-contrast="interaction">
+<text x="606.00" y="516.00" font-size="13" fill="#173047" font-weight="400" text-anchor="start">Interaction</text>
+<line x1="813.81" y1="512.00" x2="922.24" y2="512.00" stroke="#623784" stroke-width="2" class="confidence-interval"/>
+<line x1="813.81" y1="507.00" x2="813.81" y2="517.00" stroke="#623784" stroke-width="2"/>
+<line x1="922.24" y1="507.00" x2="922.24" y2="517.00" stroke="#623784" stroke-width="2"/>
+<circle cx="868.03" cy="512.00" r="4.5" fill="#623784"/>
+<text x="974.00" y="516.00" font-size="12" fill="#623784" font-weight="400" text-anchor="start">+1.10 [−2.41, +4.62]</text>
+</g>
+</g>
+<line x1="42.00" y1="579.00" x2="65.00" y2="579.00" stroke="#4c7b82" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="73.00" y="583.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="start">±2 pp practical reference guides (exploratory)</text>
+<text x="416.00" y="583.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="start">Interaction = (SB − MB) with Amazon training − (SB − MB) with SST-2 training.</text>
+<text x="40.00" y="605.00" font-size="13" fill="#495c71" font-weight="400" text-anchor="start">Intervals reflect paired-seed variation on the fixed SST-2 dev split, not uncertainty on new texts.</text>
+</g></svg>

@@ -1,0 +1,14 @@
+# Windows Git matches the root results/ ignore case-insensitively.
+# Track experiment reports and selected report figures, not machine outputs.
+!/Docs/Results/
+/Docs/Results/*
+!/Docs/Results/*.md
+!/Docs/Results/Figures/
+/Docs/Results/Figures/*
+!/Docs/Results/Figures/PE6D_SST2_ROC.svg
+!/Docs/Results/Figures/PE6D_Yelp_ROC.svg
+!/Docs/Results/Figures/PE6D_Label_Margin_ECDF.svg
+!/Docs/Results/Figures/PE7_四面板对照.svg
+!/Docs/Results/Figures/PE9_ED_冻结解冻.svg
+!/Docs/Results/Figures/PE8X_内部训练曲线.svg
+!/Docs/Results/Figures/PE8X_SST2跨域对照.svg

@@ -1,0 +1,30 @@
+# PolarAttn 当前交接
+
+## 稳定接口
+
+- [注意力算子](../../polarattn/attention.py)：`PolarAttention(width, heads, steps, *, qk_mode, mapping)` 的 `forward(x, valid_mask, *, causal=False, diagnostics=False)` 接 `[T,B,L,d]`，返回 `(mixed, qk_rate_loss, stats_or_none)`；`project` 产出 `[T,B,H,L,d_h]`，`mix` 可重放已量化 Q/K 和连续 V。原始 Q/K 尾部计数、实际码的乘积和合法键对用不同分母。`HardQuantizer` 共用 PolarEnc 的公开硬码与事件梯度，按槽或槽×头校准。
+- [分类骨干](../../polarattn/model.py)：`PAClassifier(vocab_size, *, qk_mode, mapping, ...)` 默认返回 `(logits, rate_loss)`，`details=True` 另返实际码与审计 trace；`calibrate(ids_cpu, mask_cpu, batch_size)` 只接受显式传入的训练侧校准行。`token_features(..., causal=True)` 暴露池化前的因果特征供前缀测试，**不是因果 LM**。模型内部补到 `max_len` 固定 GEMM 形状，返回特征和 trace 裁回输入长度。
+- [合成入口](../../polarattn/pa0.py)提供 `train`、`pause`、`plan-id`、`score`、`verify`。[训练与封存](../../polarattn/fixture_train.py)的 `run_training(...)` 返回 `complete`／`paused`，`certify_training(...)` 只读检查全矩阵。[评估](../../polarattn/scoring.py)的 `score(..., approve_plan=...)` 在全矩阵就绪且授权绑定匹配后才导入[合成面板](../../polarattn/eval_fixture.py)，`verify_scores(...)` 从逐样本记录复算，不重新推理。
+- [独立官方 dev 入口](../../polarattn/dev.py)提供 `prepare`、`score`、`pause`、`status`、`verify`；`score(..., approve_plan=..., train_tsv=..., archive=..., resume=False)` 要求独立计划 ID 和完整训练封存，`verify(directory, training)` 只读复算，不开语料、不推理。[统计](../../polarattn/dev_stats.py)接受十种子完整九臂正确数；[逐行复核](../../polarattn/dev_review.py)独立重算全部单元、配对与辅助区间。
+
+- [D1 内部重放入口](../../polarattn/replay.py)提供 `prepare`、`run`、`status`、`pause`、`verify`；不接留出文件。`replay_batch(model, ids, mask, *, row_ids, seed, ...)` 流式重放固定分数／支持，不输出注意力矩阵；[配对度量](../../polarattn/replay_metrics.py)按源种子、基座和分支汇总，另有[独立秩统计复核](../../polarattn/replay_review.py)。
+
+- [PA-F 入口](../../polarattn/paf.py)提供 `prepare/run/status/pause/verify`，只接正式训练源，按来源先拟合再提取内部诊断特征。[固定前缀接口](../../polarattn/paf_features.py) `extract_pair(model, ids, mask, *, check_native=False)` 返回共享支持的原 S／折叠 context 均值；[新读出](../../polarattn/paf_head.py) `fit_pair(s_fit, m_fit, labels, ...)` 只接拟合行，返回共同缩放、两同规格线性头和收敛证据。
+- [PA-F 补充与主干泄露诊断](../../polarattn/paf_backbone_diag.py)只读复用 `pa2-v1-run` 与 `pa-f-v1`，按 10 种子输出分长度桶、行归一化、谱分析及三臂（`S×pow2_l1`、`M×pow2_l1`、`S×max_gap2`）主干控制探针到独立目录 `results/pa-f-backbone-diag-v1/`；[结果记录](../Results/PA-F_补充分析与主干泄露诊断.md)已归档，不改冻结工件。
+- [D3-A 梯度与位移审计](../../polarattn/d3a_grad_audit.py)已完成 10 种子 × 4 臂（40 格）全量运行及跨批 SNR / `Q/K` vs `V+残差` 分解并归档（[绑定预案](../Plans/PA2_D3A_优化与梯度审计绑定.md)、[运行说明](../Runbooks/PA2_D3A_梯度审计运行说明.md)、[结果报告](../Results/PA2_D3A_梯度审计结果.md)与[合成单测](../../tests/test_d3a_grad_audit.py)）：证实 `S×pow2_l1` 的 `V+res` 干净信号与其他三臂一致，但 `pow2_l1` 分母收缩 **1.49×** 令低信噪比 `Q/K` 代理梯度灌回嵌入层，末态 `QK/Vres` 达 **2.26×**（`M×P` 0.93×、`S×X` 0.47×）。
+- [D3-B 单因素反向控制重训](../../polarattn/d3b_retrain.py)已完成 3 种子 Pilot（`0, 1, 2` × `coact_bwd`/`qk_stop_embed`，6 格）并归档（[预案](../Plans/PA2_D3B_单因素反向控制重训预案.md)、[运行说明](../Runbooks/PA2_D3B_运行说明.md)、[Pilot 结果](../Results/PA2_D3B_单因素重训Pilot结果.md)、[单测](../../tests/test_d3b_retrain.py)）：在严格保持 `S×pow2_l1` 硬前向、20.0% 活动率与 50% 双尾平衡下，`coact_bwd` 与 `qk_stop_embed` 在 3/3 种子上分别将内部验证准确率提升 **+0.96 pp**（88.49%）与 **+1.73 pp**（89.26%，逼近 `M×P` 89.38%），`mean(emb)` 分别回升至 **86.52%** 与 **88.50%**。
+- [PolarAttn v2 算子](../../polarattn/attention_v2.py)与[v2 分类骨干](../../polarattn/model_v2.py)已按 [PolarAttn v2 干净算子设计](../Design/PolarAttn_v2_干净算子设计.md)独立实现（不修改任何 v1 冻结文件、零新增可训练参数）：包含无参数逐头 `qk_rmsnorm`、固定单位 RMS 窗（$h=0.5$）量化器 `UnitRMSQuantizer`、稀疏方差匹配缩放 $\tau=r_0\sqrt{d_h}$（连续臂 $\sqrt{d_h}$）以及主映射 `sinh_cosh`（附对照 `softmax`、`bipolar_softmax` 与 Phase 2 移位孪生 `sinh_cosh_pow2`）。[PA0-v2 合成验收单测](../../tests/test_attention_v2.py) 10/10 全过（连同 v1 回归 28/28），[Step-0 梯度健康与跨长度诊断](../../polarattn/pa0_v2_check.py)（5 种子 × 12 臂，仅用 SST-2 正式训练拟合切分）已完成并归档至[PA0-v2 验收与梯度检查结果](../Results/PA0_v2_验收与梯度检查结果.md)：`v2:S×sinh_cosh` 将 `EP_QK / EP_Vres` 从 v1 `S×pow2_l1` 的 `1.491×` 降至 `0.855×`（5/5 种子 $<1.0$），保持 `cos(mean(V), ctx)=+0.0032` 且跨长度 RMS 比（`2.50×`）优于 `C×softmax`（`3.32×`）。
+
+## 活跃实施区
+
+- [PA0／E0 验收](../Results/PA0_E0_合成验收.md)已完成 CPU 与 CUDA 两套 18 格训练、暂停恢复、内部审计和合成评分。团队可从[运行说明](../Runbooks/PA0_合成运行说明.md)复跑；[内部审计器](../../polarattn/auditing.py)仅使用各自最佳模型和内部验证张量，累计而不是平均每批活动率。
+- [PA1 入口](../../polarattn/pilot.py)仅提供 `time`、`pilot`、`pause`、`status`，具体命令见[PA1 运行说明](../Runbooks/PA1_训练侧运行说明.md)。[训练源门与配方](../../polarattn/pilot_protocol.py)只接官方 `train.tsv`，绑定数据、初始化、构建源码与根锁；[资源计时](../../polarattn/pilot_timing.py)不接数据路径，记录 CUDA 完整更新与独立审计成本；[逐头准入](../../polarattn/pilot_gate.py)只在 18 格齐全后核定，不读外部面板。[PA1 已归档 54 格](../Results/PA1_SST2_训练侧记录.md)，首个通过档为 $\lambda=0.50$；[只读复核](../../polarattn/pilot_review.py)从已完成档的内部计数重算。合成授权不可用来评分真实数据。
+- [PA2 正式训练](../../polarattn/formal.py)提供 `prepare`、`train`、`pause`、`status`、`verify`。[训练绑定](../../polarattn/formal_protocol.py)复核 PA1、固定新种子全矩阵与公开成员摘要；[状态与证书](../../polarattn/formal_state.py)验证完整步数、内部最早最佳与末轮，并用预算账本续跑；[正式审计](../../polarattn/formal_audit.py)全矩阵复核率与证书。实跑已[封存 90/90 格](../Results/PA2_SST2_训练进度.md)，全体内部率与暴露通过；[训练运行说明](../Runbooks/PA2_正式训练运行说明.md)含只读复核。训练入口不接受真实外评文件；已获单独授权的官方 `dev` 评估按[执行绑定](../Plans/PA2_官方dev评估绑定.md)和[独立运行说明](../Runbooks/PA2_官方dev运行说明.md)完成。[正式结果](../Results/PA2_SST2_官方dev结果.md)记录 90 格逐行复核、两项主对比的实用性均未定，以及外评块后活动率一组超界；未打开官方 `test`。
+- [D1-A / D1-B 冻结重放](../Results/PA2_D1_冻结重放结果.md)已完成 30 个 S 来源、440 个内部验证分支并独立复算。行质量不是映射差的充分解释；固定支持后改符号在三个基座都掉点，P 最敏感。这只识别冻结模型敏感性。按[执行绑定](../Plans/PA2_D1_冻结重放执行绑定.md)和[运行说明](../Runbooks/PA2_D1_冻结重放运行说明.md)复核；尚未启动 PA-F 新读出或新外评。
+- [端到端候选](../Plans/PA-E2E_全流程测试方案.md)只有算子掩码和池化前前缀不变性进入 PA0；位置、下一 token 损失/窗口、增量 KV 和 PTC-LIF 都不在本次实现。
+
+## 耦合点
+
+- 本地 `PYTHONPATH` 同时挂载 `PolarAttention`、`PolarEncoder`，共用仓库根锁定环境；只读复用 [PE 量化](../../../PolarEncoder/polarenc/model.py#L134-L158)、[编码数据工具](../../../PolarEncoder/polarenc/data.py#L70-L109)与[原子训练器](../../../PolarEncoder/polarenc/runner.py#L239-L272)，没有动 PE 冻结工件。分类总事件损失为嵌入＋块后＋两份 Q/K 事件损失均值；连续锚点不含 Q/K 阈值/事件。诊断不改变 RNG，也不进反传。
+- 编码槽 $T$ 独立、token 轴 $L$ 才执行双向或因果 mask；预测分类时只消费深层码，没有连续读出旁路。补到固定长度解决同批不同可见前缀形状下 FP32 阈值邻域的硬码翻转，不承诺跨设备或任意不同批形状的临界值逐位一致。
+- 当前种子 700、701；3 个优化样本、4 个互斥训练侧校准样本、6 个验证样本和 5 个独立合成面板样本。共享初始化张量按名称核对，Q/K 双尾初始阈值匹配，深层代理窗口由 `binary×pow2_l1` 参考前缀计算。单目录写锁与原子检查点覆盖训练/评分；机器 JSON、checkpoint 和逐样本记录留在忽略的本地 `results/`。源码或环境改动必须用新运行目录。

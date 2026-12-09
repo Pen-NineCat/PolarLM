@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="575" viewBox="0 0 1020 575" role="img" aria-label="Fixed models compared across SST-2, Yelp, Amazon, and TweetEval">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#263340">
+<text x="25" y="33" font-size="21" font-weight="bold">Same 20 checkpoints, four sentiment panels</text>
+<text x="25" y="58" font-size="13">Means over ten seeds. SST-2 and Yelp are previously observed; Amazon and TweetEval are PE7.</text>
+<circle cx="854" cy="34" r="5" fill="#a84a16"/><text x="864" y="39" font-size="13">MB</text>
+<circle cx="928" cy="34" r="5" fill="#176b89"/><text x="938" y="39" font-size="13">SB</text>
+<text x="108" y="104" font-size="16" font-weight="bold">Positive recall</text>
+<path d="M108.0,119 v143" stroke="#d9dfe5"/><text x="108.0" y="281" font-size="11" text-anchor="middle">0%</text>
+<path d="M196.5,119 v143" stroke="#d9dfe5"/><text x="196.5" y="281" font-size="11" text-anchor="middle">25%</text>
+<path d="M285.0,119 v143" stroke="#d9dfe5"/><text x="285.0" y="281" font-size="11" text-anchor="middle">50%</text>
+<path d="M373.5,119 v143" stroke="#d9dfe5"/><text x="373.5" y="281" font-size="11" text-anchor="middle">75%</text>
+<path d="M462.0,119 v143" stroke="#d9dfe5"/><text x="462.0" y="281" font-size="11" text-anchor="middle">100%</text>
+<text x="98" y="140" font-size="12" text-anchor="end">SST-2 dev</text>
+<line x1="385.54" y1="136" x2="404.75" y2="136" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="385.54" cy="133" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="404.75" cy="139" r="5.1" fill="#176b89" stroke="white"/>
+<text x="98" y="176" font-size="12" text-anchor="end">Yelp</text>
+<line x1="281.69" y1="172" x2="343.61" y2="172" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="281.69" cy="169" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="343.61" cy="175" r="5.1" fill="#176b89" stroke="white"/>
+<text x="98" y="212" font-size="12" text-anchor="end" font-weight="bold">Amazon</text>
+<line x1="288.20" y1="208" x2="344.91" y2="208" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="288.20" cy="205" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="344.91" cy="211" r="5.1" fill="#176b89" stroke="white"/>
+<text x="98" y="248" font-size="12" text-anchor="end" font-weight="bold">TweetEval</text>
+<line x1="250.64" y1="244" x2="323.71" y2="244" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="250.64" cy="241" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="323.71" cy="247" r="5.1" fill="#176b89" stroke="white"/>
+<text x="617" y="104" font-size="16" font-weight="bold">Negative recall</text>
+<path d="M617.0,119 v143" stroke="#d9dfe5"/><text x="617.0" y="281" font-size="11" text-anchor="middle">0%</text>
+<path d="M705.5,119 v143" stroke="#d9dfe5"/><text x="705.5" y="281" font-size="11" text-anchor="middle">25%</text>
+<path d="M794.0,119 v143" stroke="#d9dfe5"/><text x="794.0" y="281" font-size="11" text-anchor="middle">50%</text>
+<path d="M882.5,119 v143" stroke="#d9dfe5"/><text x="882.5" y="281" font-size="11" text-anchor="middle">75%</text>
+<path d="M971.0,119 v143" stroke="#d9dfe5"/><text x="971.0" y="281" font-size="11" text-anchor="middle">100%</text>
+<text x="607" y="140" font-size="12" text-anchor="end">SST-2 dev</text>
+<line x1="901.77" y1="136" x2="883.24" y2="136" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="901.77" cy="133" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="883.24" cy="139" r="5.1" fill="#176b89" stroke="white"/>
+<text x="607" y="176" font-size="12" text-anchor="end">Yelp</text>
+<line x1="922.36" y1="172" x2="883.72" y2="172" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="922.36" cy="169" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="883.72" cy="175" r="5.1" fill="#176b89" stroke="white"/>
+<text x="607" y="212" font-size="12" text-anchor="end" font-weight="bold">Amazon</text>
+<line x1="917.94" y1="208" x2="874.51" y2="208" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="917.94" cy="205" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="874.51" cy="211" r="5.1" fill="#176b89" stroke="white"/>
+<text x="607" y="248" font-size="12" text-anchor="end" font-weight="bold">TweetEval</text>
+<line x1="907.56" y1="244" x2="852.70" y2="244" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="907.56" cy="241" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="852.70" cy="247" r="5.1" fill="#176b89" stroke="white"/>
+<text x="108" y="324" font-size="16" font-weight="bold">AUROC</text>
+<path d="M108.0,339 v143" stroke="#d9dfe5"/><text x="108.0" y="501" font-size="11" text-anchor="middle">0%</text>
+<path d="M196.5,339 v143" stroke="#d9dfe5"/><text x="196.5" y="501" font-size="11" text-anchor="middle">25%</text>
+<path d="M285.0,339 v143" stroke="#d9dfe5"/><text x="285.0" y="501" font-size="11" text-anchor="middle">50%</text>
+<path d="M373.5,339 v143" stroke="#d9dfe5"/><text x="373.5" y="501" font-size="11" text-anchor="middle">75%</text>
+<path d="M462.0,339 v143" stroke="#d9dfe5"/><text x="462.0" y="501" font-size="11" text-anchor="middle">100%</text>
+<text x="98" y="360" font-size="12" text-anchor="end">SST-2 dev</text>
+<line x1="419.93" y1="356" x2="420.79" y2="356" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="419.93" cy="353" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="420.79" cy="359" r="5.1" fill="#176b89" stroke="white"/>
+<text x="98" y="396" font-size="12" text-anchor="end">Yelp</text>
+<line x1="383.75" y1="392" x2="387.18" y2="392" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="383.75" cy="389" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="387.18" cy="395" r="5.1" fill="#176b89" stroke="white"/>
+<text x="98" y="432" font-size="12" text-anchor="end" font-weight="bold">Amazon</text>
+<line x1="380.67" y1="428" x2="381.50" y2="428" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="380.67" cy="425" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="381.50" cy="431" r="5.1" fill="#176b89" stroke="white"/>
+<text x="98" y="468" font-size="12" text-anchor="end" font-weight="bold">TweetEval</text>
+<line x1="353.59" y1="464" x2="357.84" y2="464" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="353.59" cy="461" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="357.84" cy="467" r="5.1" fill="#176b89" stroke="white"/>
+<text x="617" y="324" font-size="16" font-weight="bold">Positive examples scored below -1</text>
+<path d="M617.0,339 v143" stroke="#d9dfe5"/><text x="617.0" y="501" font-size="11" text-anchor="middle">0%</text>
+<path d="M705.5,339 v143" stroke="#d9dfe5"/><text x="705.5" y="501" font-size="11" text-anchor="middle">25%</text>
+<path d="M794.0,339 v143" stroke="#d9dfe5"/><text x="794.0" y="501" font-size="11" text-anchor="middle">50%</text>
+<path d="M882.5,339 v143" stroke="#d9dfe5"/><text x="882.5" y="501" font-size="11" text-anchor="middle">75%</text>
+<path d="M971.0,339 v143" stroke="#d9dfe5"/><text x="971.0" y="501" font-size="11" text-anchor="middle">100%</text>
+<text x="607" y="360" font-size="12" text-anchor="end">SST-2 dev</text>
+<line x1="674.17" y1="356" x2="656.79" y2="356" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="674.17" cy="353" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="656.79" cy="359" r="5.1" fill="#176b89" stroke="white"/>
+<text x="607" y="396" font-size="12" text-anchor="end">Yelp</text>
+<line x1="759.25" y1="392" x2="699.09" y2="392" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="759.25" cy="389" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="699.09" cy="395" r="5.1" fill="#176b89" stroke="white"/>
+<text x="607" y="432" font-size="12" text-anchor="end" font-weight="bold">Amazon</text>
+<line x1="754.05" y1="428" x2="699.15" y2="428" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="754.05" cy="425" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="699.15" cy="431" r="5.1" fill="#176b89" stroke="white"/>
+<text x="607" y="468" font-size="12" text-anchor="end" font-weight="bold">TweetEval</text>
+<line x1="793.00" y1="464" x2="721.08" y2="464" stroke="#94a3ae" stroke-width="2"/>
+<circle cx="793.00" cy="461" r="5.1" fill="#a84a16" stroke="white"/>
+<circle cx="721.08" cy="467" r="5.1" fill="#176b89" stroke="white"/>
+</g></svg>

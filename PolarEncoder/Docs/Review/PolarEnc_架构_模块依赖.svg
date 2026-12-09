@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1130" width="1600" height="1130">
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="ar3b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cbd5e1"/>
+    </marker>
+    <style>
+      .ttl   {fill:#0f172a;font-size:31px;font-weight:700}
+      .sub   {fill:#64748b;font-size:14.5px}
+      .layer {fill:#94a3b8;font-size:12px;font-weight:700}
+      .mod   {fill:#0f172a;font-size:14px;font-weight:600;font-family:'Consolas','Cascadia Mono',monospace}
+      .note  {fill:#475569;font-size:12px}
+      .small {fill:#64748b;font-size:12px}
+      .mono  {fill:#0f172a;font-size:12px;font-family:'Consolas','Cascadia Mono',monospace}
+      .arrow {stroke:#94a3b8;stroke-width:1.7;fill:none}
+      .arrowd{stroke:#cbd5e1;stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+      .line  {stroke:#e2e8f0;stroke-width:1}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1130" fill="#ffffff"/>
+
+  <text x="70" y="56" class="ttl">PolarEnc 模块分层与依赖方向</text>
+  <text x="70" y="86" class="sub">箭头自上而下表示 import 方向：上层调用下层，下层从不反向依赖上层；核心算子不 import 任何阶段模块</text>
+
+  <!-- L1 CLI -->
+  <text x="70" y="128" class="layer">L1 · 阶段入口（均可 python -m 直接运行）</text>
+
+  <rect x="70" y="140" width="200" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="86" y="166" class="mod">fetch_train</text>
+  <text x="86" y="188" class="note">只取 SST-2/train.tsv</text>
+  <text x="86" y="208" class="note">校验 ZIP 与 TSV 哈希</text>
+
+  <rect x="288" y="140" width="200" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="304" y="166" class="mod">pilot</text>
+  <text x="304" y="188" class="note">smoke / pilot</text>
+  <text x="304" y="208" class="note">status / pause</text>
+
+  <rect x="506" y="140" width="200" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="522" y="166" class="mod">formal</text>
+  <text x="522" y="188" class="note">position-pilot / formal</text>
+  <text x="522" y="208" class="note">PE2 + 联合 PE3</text>
+
+  <rect x="724" y="140" width="200" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="740" y="166" class="mod">holdout</text>
+  <text x="740" y="188" class="note">官方 dev 独立评估</text>
+  <text x="740" y="208" class="note">先验矩阵再开 ZIP</text>
+
+  <rect x="942" y="140" width="200" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="958" y="166" class="mod">frozen_probe</text>
+  <text x="958" y="188" class="note">PE4 train / evaluate</text>
+  <text x="958" y="208" class="note">冻结前缀 + 新下游</text>
+
+  <rect x="1160" y="140" width="200" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1176" y="166" class="mod">frozen_probe_long</text>
+  <text x="1176" y="188" class="note">PE4-L 续训到 24 轮</text>
+  <text x="1176" y="208" class="note">新目录，不改旧冻结</text>
+
+  <rect x="1378" y="140" width="152" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1394" y="166" class="mod">unittest</text>
+  <text x="1394" y="188" class="note">tests/</text>
+  <text x="1394" y="208" class="note">40 → 61 → 70 项</text>
+
+  <!-- L2 -->
+  <text x="70" y="266" class="layer">L2 · 阶段编排：冻结、准入判定、机制诊断</text>
+
+  <rect x="70" y="278" width="620" height="104" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="88" y="306" class="mod">pilot.py</text>
+  <text x="170" y="306" class="note">freeze · StageClock · cell · manifest_base · publish</text>
+  <text x="88" y="332" class="small">冻结失败即拒绝续跑；三档 λ 的准入判定与 summary 状态机</text>
+  <text x="88" y="354" class="small">smoke 只做预算外推，不作挑参依据；pilot 按第一档全面达标选 λ</text>
+
+  <rect x="708" y="278" width="400" height="104" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="726" y="306" class="mod">audit.py</text>
+  <text x="806" y="306" class="note">audit_model · exposure_checks</text>
+  <text x="726" y="332" class="small">按整数计数重算分母，排除 PAD 与折叠后的符号</text>
+  <text x="726" y="354" class="small">活动率、双尾暴露、同槽臂间差、可学性下限</text>
+
+  <rect x="1126" y="278" width="404" height="104" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="1144" y="306" class="mod">replay.py</text>
+  <text x="1226" y="306" class="note">replay_model · 折叠 / 符号置换</text>
+  <text x="1144" y="332" class="small">16 个置换种子，保持事件位置与两尾计数</text>
+  <text x="1144" y="354" class="small">只用内部验证；不重训，故不替代配对重训</text>
+
+  <!-- L3 -->
+  <text x="70" y="428" class="layer">L3 · 服务层：数据、训练与 PE4 适配</text>
+
+  <rect x="70" y="440" width="500" height="112" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="88" y="468" class="mod">data.py</text>
+  <text x="160" y="468" class="note">prepare · prepare_fixture · encode_tokens</text>
+  <text x="88" y="494" class="small">NFKC→casefold→切分；按完整未截断 token 序列分组，</text>
+  <text x="88" y="516" class="small">SHA-256(种子前缀+组键) 排序切 90/10；词表 ≤16,384</text>
+  <text x="88" y="538" class="small">生产路径只接受哈希匹配的官方 train.tsv</text>
+
+  <rect x="586" y="440" width="500" height="112" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="604" y="468" class="mod">runner.py</text>
+  <text x="688" y="468" class="note">Job · train · single_writer · atomic_json</text>
+  <text x="604" y="494" class="small">同目录互斥写锁、原子替换提交、确定性 CUDA FP32</text>
+  <text x="604" y="516" class="small">每 32 步 / 每轮 / 暂停时提交 resume.pt（含 RNG）</text>
+  <text x="604" y="538" class="small">checkpoint identity 不匹配即拒绝加载</text>
+
+  <rect x="1102" y="440" width="428" height="112" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="1120" y="468" class="mod">frozen_probe_model.py</text>
+  <text x="1120" y="494" class="small">ProbeJob · FrozenProbeClassifier：继承 PolarClassifier，</text>
+  <text x="1120" y="516" class="small">只冻结前缀并替换目标函数；signed 直传 / abs 取绝对值 /</text>
+  <text x="1120" y="538" class="small">mb 用原生折叠码；深层初值固定 θ=0.4、h=0.25</text>
+
+  <!-- L4 -->
+  <text x="70" y="594" class="layer">L4 · 核心算子：一切阶段的最终依赖</text>
+
+  <rect x="70" y="606" width="1460" height="96" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+  <text x="90" y="636" class="mod">model.py</text>
+  <text x="164" y="636" class="note">PolarEncoder · PolarClassifier · _PolarQuantizer · _HardPolar（自定义 autograd）· quantize · calibrate</text>
+  <text x="90" y="662" class="small">前向硬判定 + 三角代理导数；阈值 softplus 参数化；固定代理窗口作为 buffer 随 checkpoint 保存</text>
+  <text x="90" y="684" class="small">PAD 恒零、诊断只读、拒绝非法形状与非有限值；三种码型共用同一算子，只改符号处理与校准分位</text>
+
+  <!-- L5 外部评估 -->
+  <text x="70" y="752" class="layer">L5 · 外部评估：独立只读，训练期不解析归档</text>
+
+  <rect x="70" y="764" width="620" height="100" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="88" y="792" class="mod">frozen_probe_eval.py</text>
+  <text x="262" y="792" class="note">load_imdb · score_model · summarize_probe</text>
+  <text x="88" y="818" class="small">流式校验 IMDb 归档 MD5/SHA-256，仅解析 test/{neg,pos} 成员</text>
+  <text x="88" y="840" class="small">逐样本正确性校验、配对 t 区间、60% 可读性下限</text>
+
+  <rect x="708" y="764" width="400" height="100" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="726" y="792" class="mod">frozen_probe_long_panel.py</text>
+  <text x="726" y="818" class="small">同一归档的 train/{neg,pos} 面板</text>
+  <text x="726" y="840" class="small">复用 eval 的归一化与诊断定义</text>
+
+  <rect x="1126" y="764" width="404" height="100" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="1144" y="792" class="mod">holdout.py</text>
+  <text x="1144" y="818" class="small">计划 / 哈希 / 身份 / 来源文件逐项验证器，</text>
+  <text x="1144" y="840" class="small">被 PE4 / PE4-L 与正式留出复用</text>
+
+  <!-- L6 产物 -->
+  <text x="70" y="910" class="layer">L6 · 磁盘产物契约：阶段之间唯一的传递通道</text>
+
+  <rect x="70" y="922" width="290" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="88" y="948" class="mono">plan.json</text>
+  <text x="88" y="970" class="small">冻结清单：代码/锁文件/数据/</text>
+  <text x="88" y="988" class="small">设备哈希 + 全部单元配置</text>
+
+  <path d="M360,960 L390,960" class="arrow" marker-end="url(#ar3)"/>
+
+  <rect x="390" y="922" width="330" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="408" y="948" class="mono">resume.pt · audit.json</text>
+  <text x="408" y="970" class="small">逐单元原子提交：模型 + 优化器 +</text>
+  <text x="408" y="988" class="small">RNG + 历史 + 最佳权重 + 机制计数</text>
+
+  <path d="M720,960 L750,960" class="arrow" marker-end="url(#ar3)"/>
+
+  <rect x="750" y="922" width="290" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="768" y="948" class="mono">summary.json</text>
+  <text x="768" y="970" class="small">阶段状态机与准入判决：</text>
+  <text x="768" y="988" class="small">gate_passed / ready_for_holdout …</text>
+
+  <path d="M1040,960 L1070,960" class="arrow" marker-end="url(#ar3)"/>
+
+  <rect x="1070" y="922" width="460" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1088" y="948" class="mono">holdout/ · run.json · predictions.json</text>
+  <text x="1088" y="970" class="small">先冻结 run.json（计划摘要 + checkpoint 哈希 + 归档哈希），</text>
+  <text x="1088" y="988" class="small">再逐单元写预测；重跑只复用已提交且元数据一致的单元</text>
+
+  <text x="70" y="1040" class="small">实际 import 边（自上而下）——pilot → {audit, data, runner}；formal → {pilot, audit, replay, runner}；holdout → {pilot, data, runner}；</text>
+  <text x="70" y="1064" class="small">frozen_probe → {frozen_probe_model, holdout, pilot, data, runner}；frozen_probe_long → {frozen_probe, frozen_probe_eval, holdout, pilot, runner}；</text>
+  <text x="70" y="1088" class="small">frozen_probe_eval / long_panel → {data}；frozen_probe_model → {model, runner}；runner → {model}；fetch_train → {pilot, runner}。model.py 不 import 同包任何模块。</text>
+  <text x="70" y="1112" class="small">改任何一个被哈希的源文件、锁文件、数据或设备，旧目录都拒绝续跑：修订协议只能新开运行目录，不得覆盖或手改旧清单。</text>
+</svg>
