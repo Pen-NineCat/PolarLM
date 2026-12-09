@@ -1,0 +1,28 @@
+{
+  "protocol": "A2-v1",
+  "plan_sha256": "44c68a681b9e904ab13b4102796969f53287878f5dee6110dea3dfd14f4b0b46",
+  "dimensions": {"key": 64, "classes": 16},
+  "generator": {"rng": "Generator(PCG64(SeedSequence([seed,N,h,stream])))", "streams": ["geometry", "labels", "order"], "formal_seed": 20262021, "smoke_seed": 20262023, "episodes_per_load": 2048, "smoke_per_load": 8, "max_pair_attempts": 10000},
+  "encodings": ["binary", "ternary", "unsigned"],
+  "rules": ["add", "delta"],
+  "add_eta": 1.0,
+  "config_columns": ["N", "geometry", "order", "delta_eta"],
+  "configs": [
+    [8, "mixed4", "late", 0.25], [8, "mixed4", "late", 0.5], [8, "mixed4", "late", 1.0],
+    [32, "low0", "early", 1.0], [32, "low0", "late", 1.0],
+    [32, "mixed4", "early", 1.0], [32, "mixed4", "late", 0.25], [32, "mixed4", "late", 0.5], [32, "mixed4", "late", 1.0],
+    [128, "mixed4", "late", 0.25], [128, "mixed4", "late", 0.5], [128, "mixed4", "late", 1.0]
+  ],
+  "main": [32, "mixed4", "late", 1.0],
+  "epsilon": 1e-12,
+  "audit_atol": 1e-10,
+  "audit_rtol": 0.0,
+  "audit_episodes": [0, 1, 17, 1023, 2047],
+  "bootstrap": {"rng": "Generator(PCG64(SeedSequence([seed,N])))", "seed": 20262022, "replicates": 20000, "alpha": 0.05, "bonferroni_family": 3, "quantile_method": "linear"},
+  "decisions": [
+    {"id": "rewrite_td_minus_ta", "metric": "r_success", "lhs": "ternary_delta", "rhs": "ternary_add", "threshold_pp": 5},
+    {"id": "old_td_minus_bd", "metric": "o_top1", "lhs": "ternary_delta", "rhs": "binary_delta", "threshold_pp": 1},
+    {"id": "old_td_minus_ta", "metric": "o_top1", "lhs": "ternary_delta", "rhs": "ternary_add", "threshold_pp": -2}
+  ],
+  "runtime": {"device": "cpu", "dtype": "float64", "torch_threads": 2, "batch": 64, "inference_mode": true, "budget_seconds": 1800, "budget_memory_bytes": 2147483648, "budget_disk_bytes": 1073741824}
+}
