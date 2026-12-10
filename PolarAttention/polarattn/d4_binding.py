@@ -589,6 +589,8 @@ def evaluate_model(
         "nll": nll_sum / n,
     }
     if collect_details:
+        dl = getattr(model.block.attn, "diff_logit", None)
+        lam_list = torch.sigmoid(dl.detach()).cpu().tolist() if dl is not None else None
         out.update(
             {
                 "embed_rate": e_event / max(e_den, 1.0),
@@ -599,6 +601,7 @@ def evaluate_model(
                 "l1_mean": (l1_sum / rows_sum) if rows_sum > 0 else None,
                 "cancel_mean": (cancel_sum / rows_sum) if rows_sum > 0 else None,
                 "cos_meanv_ctx": (cos_mv_sum / cos_mv_cnt) if cos_mv_cnt > 0 else None,
+                "diff_lambda": lam_list,
             }
         )
     return out
@@ -697,6 +700,7 @@ def train_and_eval_cell(
         "l1_mean": best_eval["l1_mean"],
         "cancel_mean": best_eval["cancel_mean"],
         "cos_meanv_ctx": best_eval["cos_meanv_ctx"],
+        "diff_lambda": best_eval["diff_lambda"],
         "elapsed_seconds": time.monotonic() - t0,
         "history": history,
     }
@@ -722,6 +726,18 @@ FULL_ARMS = (
 )
 
 
+PHASE2_ARMS = (
+    ("v2:S×sinh_cosh_pow2", "v2", "signed", "sinh_cosh_pow2"),
+    ("v2:S×sinh_cosh_pow2_t", "v2", "signed", "sinh_cosh_pow2_t"),
+    ("v2:S×sinh_cosh_intshift", "v2", "signed", "sinh_cosh_intshift"),
+)
+
+SF4_ARMS = (
+    ("v2:S×exp2_intshift", "v2", "signed", "exp2_intshift"),
+    ("v2:S×polar_diff_pow2_t", "v2", "signed", "polar_diff_pow2_t"),
+    ("v2:S×polar_diff_intshift", "v2", "signed", "polar_diff_intshift"),
+    ("v2:S×coact_polar_intshift", "v2", "signed", "coact_polar_intshift"),
+)
 def _mean(vals: list[float]) -> float:
     return sum(vals) / len(vals) if vals else float("nan")
 
@@ -729,7 +745,7 @@ def _mean(vals: list[float]) -> float:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run D4 Structured Binding Stress Tests")
     parser.add_argument("--task", choices=("d4_swap", "d4_content", "d4_signed", "both"), default="both")
-    parser.add_argument("--mode", choices=("sanity", "full"), default="sanity")
+    parser.add_argument("--mode", choices=("sanity", "full", "phase2", "sf4"), default="sanity")
     parser.add_argument("--seeds", type=int, nargs="+", default=None)
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--lr", type=float, default=LR)
@@ -741,8 +757,9 @@ def main() -> None:
     if device.type == "cuda":
         _ = torch.zeros(1, device=device)
 
-    arms = SANITY_ARMS if args.mode == "sanity" else FULL_ARMS
-    seeds = args.seeds if args.seeds is not None else ([0] if args.mode == "sanity" else [0, 1, 2, 3, 4])
+    arm_map = {"sanity": SANITY_ARMS, "full": FULL_ARMS, "phase2": PHASE2_ARMS, "sf4": SF4_ARMS}
+    arms = arm_map[args.mode]
+    seeds = args.seeds if args.seeds is not None else ([0] if args.mode == "sanity" else [0, 1, 2])
     tasks = ["d4_content", "d4_signed"] if args.task == "both" else [args.task]
 
     builders = {
@@ -750,6 +767,10 @@ def main() -> None:
         "d4_content": build_d4_content,
         "d4_signed": build_d4_signed,
     }
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    units_dir = args.out_dir / f"units_{args.mode}"
+    units_dir.mkdir(parents=True, exist_ok=True)
+
     t_start = time.monotonic()
     all_results: dict[str, dict] = {}
     for task_name in tasks:
@@ -759,16 +780,26 @@ def main() -> None:
         for seed in seeds:
             print(f"--- Seed {seed} ---", flush=True)
             for label, kind, qk_mode, mapping in arms:
-                res = train_and_eval_cell(
-                    ds, label, kind, qk_mode, mapping, seed=seed, epochs=args.epochs, lr=args.lr, device=device
-                )
+                safe_arm = label.replace(":", "_").replace("×", "x")
+                unit_path = units_dir / f"{task_name}__{safe_arm}__seed{seed}.json"
+                if unit_path.is_file():
+                    res = json.loads(unit_path.read_text(encoding="utf-8"))
+                    cached = " [cached]"
+                else:
+                    res = train_and_eval_cell(
+                        ds, label, kind, qk_mode, mapping, seed=seed, epochs=args.epochs, lr=args.lr, device=device
+                    )
+                    tmp_path = unit_path.with_suffix(".tmp")
+                    tmp_path.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+                    tmp_path.replace(unit_path)
+                    cached = ""
                 per_arm[label].append(res)
                 qr = f"{res['q_rate']:.3f}" if res["q_rate"] is not None else "  NA "
                 cmv = f"{res['cos_meanv_ctx']:+.3f}" if res["cos_meanv_ctx"] is not None else "   NA "
                 print(
                     f"  {label:18s} | best_val={res['best_val_acc']*100:6.2f}% (ep {res['best_epoch']:2d}) | "
                     f"train={res['final_train_acc']*100:6.2f}% | nll={res['best_val_nll']:.4f} | "
-                    f"q_r={qr} | cos(mV,c)={cmv} | {res['elapsed_seconds']:.1f}s",
+                    f"q_r={qr} | cos(mV,c)={cmv} | {res['elapsed_seconds']:.1f}s{cached}",
                     flush=True,
                 )
 

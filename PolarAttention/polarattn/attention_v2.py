@@ -26,7 +26,21 @@ from .attention import (
 
 _HARD_MODES = ("binary", "magnitude", "signed")
 _QK_MODES = (*_HARD_MODES, "continuous")
-_MAPPINGS = ("sinh_cosh", "softmax", "bipolar_softmax", "sinh_cosh_pow2")
+_MAPPINGS = (
+    "sinh_cosh",
+    "softmax",
+    "bipolar_softmax",
+    "sinh_cosh_pow2",
+    "sinh_cosh_pow2_t",
+    "sinh_cosh_intshift",
+    "exp2_pow2_t",
+    "exp2_intshift",
+    "polar_diff_pow2_t",
+    "polar_diff_intshift",
+    "coact_polar_intshift",
+)
+_POLAR_DIFF_MAPPINGS = ("polar_diff_pow2_t", "polar_diff_intshift")
+_INTSHIFT_MAPPINGS = ("sinh_cosh_intshift", "exp2_intshift", "polar_diff_intshift", "coact_polar_intshift")
 _FLOAT_DTYPES = (torch.float32, torch.float64)
 _MIN_THETA = 0.001
 _MIN_INITIAL_THETA = 0.002
@@ -184,7 +198,51 @@ class _SinhCoshPow2(torch.autograd.Function):
         return grad_s, None
 
 
-def weight_rows_v2(scaled_scores: Tensor, legal: Tensor, mapping: str) -> Tensor:
+class _Exp2Pow2(torch.autograd.Function):
+    """Clean row-bounded pow2-shift softmax twin: 2^(s-max) / 2^ceil(log2(sum 2^(s-max))).
+
+    Negative scores suppress irrelevant keys toward 0 (unlike sinh_cosh), while
+    strictly bounding row L1 in (0.5, 1.0] for all lengths (fixing v1 max_gap2).
+    Backward uses exact smooth base-2 softmax derivative.
+    """
+
+    @staticmethod
+    def forward(ctx, safe_s: Tensor, legal: Tensor) -> Tensor:
+        has_keys = legal.any(dim=-1, keepdim=True)
+        m = safe_s.masked_fill(~legal, -torch.inf).amax(dim=-1, keepdim=True)
+        m = torch.where(has_keys, m, 0.0)
+        exps = torch.exp2(safe_s - m).masked_fill(~legal, 0.0)
+        denom_smooth = exps.sum(dim=-1, keepdim=True)
+        safe_denom = denom_smooth.clamp_min(1.0)
+        p_smooth = torch.where(has_keys, exps / safe_denom, 0.0)
+
+        d64 = safe_denom.double()
+        mant, exp = torch.frexp(d64)
+        ceil_exp = torch.where(mant == 0.5, exp - 1, exp)
+        denom_pow2 = torch.exp2(ceil_exp.to(safe_s.dtype))
+        w_pow2 = torch.where(has_keys, exps / denom_pow2, 0.0)
+
+        ctx.save_for_backward(p_smooth, legal)
+        return w_pow2
+
+    @staticmethod
+    @once_differentiable
+    def backward(ctx, grad_out: Tensor):
+        p_smooth, legal = ctx.saved_tensors
+        g = grad_out.masked_fill(~legal, 0.0)
+        dot = (p_smooth * g).sum(dim=-1, keepdim=True)
+        grad_s = math.log(2.0) * p_smooth * (g - dot)
+        return grad_s.masked_fill(~legal, 0.0), None
+
+
+def weight_rows_v2(
+    scaled_scores: Tensor,
+    legal: Tensor,
+    mapping: str,
+    *,
+    diff_lambda: Tensor | None = None,
+    coact_scores: Tensor | None = None,
+) -> Tensor:
     """Map dimensionless scaled scores along the last axis.
 
     Illegal entries are strictly ignored (including NaN/Inf) and receive exact
@@ -230,7 +288,35 @@ def weight_rows_v2(scaled_scores: Tensor, legal: Tensor, mapping: str) -> Tensor
         p_neg = torch.softmax(neg_logits, dim=-1).masked_fill(~legal, 0.0)
         return 0.5 * (p_pos - p_neg)
 
-    # mapping == "sinh_cosh_pow2"
+    if mapping == "exp2_pow2_t":
+        return _Exp2Pow2.apply(safe_s / math.log(2.0), legal)
+
+    if mapping == "exp2_intshift":
+        return _Exp2Pow2.apply(safe_s, legal)
+
+    if mapping in _POLAR_DIFF_MAPPINGS:
+        lam = 0.15 if diff_lambda is None else diff_lambda
+        s_in = (safe_s / math.log(2.0)) if mapping == "polar_diff_pow2_t" else safe_s
+        w_pos = _Exp2Pow2.apply(s_in, legal)
+        w_neg = _Exp2Pow2.apply(-s_in, legal)
+        return (w_pos - lam * w_neg).masked_fill(~legal, 0.0)
+
+    if mapping == "coact_polar_intshift":
+        if coact_scores is None:
+            raise ValueError("coact_polar_intshift requires coact_scores")
+        safe_c = coact_scores.masked_fill(~legal, 0)
+        with torch.no_grad():
+            if not torch.isfinite(safe_c).all().item():
+                raise ValueError("legal coact_scores must be finite")
+        p_rel = _Exp2Pow2.apply(safe_c, legal)
+        polar_gate = safe_s / (safe_c.clamp_min(0.0) + 1.0)
+        return (p_rel * polar_gate).masked_fill(~legal, 0.0)
+
+    if mapping == "sinh_cosh_pow2_t":
+        # Temperature-aligned base-2: 2^(s / ln 2) == e^s, isolating pure pow2 ceiling rounding.
+        return _SinhCoshPow2.apply(safe_s / math.log(2.0), legal)
+
+    # mapping in ("sinh_cosh_pow2", "sinh_cosh_intshift")
     return _SinhCoshPow2.apply(safe_s, legal)
 
 
@@ -287,6 +373,12 @@ class PolarAttentionV2(nn.Module):
         self.k_quantizer = (
             UnitRMSQuantizer((steps, heads), qk_mode, window=window) if qk_mode != "continuous" else None
         )
+        # Per-head learnable differential gate lambda_h = sigmoid(diff_logit) in (0, 1),
+        # initialized to ~0.15 so training starts near clean key suppression without negative noise.
+        if mapping in _POLAR_DIFF_MAPPINGS:
+            self.diff_logit = nn.Parameter(torch.full((steps, heads), -1.734601055))
+        else:
+            self.diff_logit = None
 
     def project(self, x: Tensor, valid_mask: Tensor) -> tuple[Tensor, Tensor, Tensor]:
         """Project pre-normalized [T,B,L,d] input to [T,B,H,L,d_h] (u_q_hat, u_k_hat, v).
@@ -334,6 +426,8 @@ class PolarAttentionV2(nn.Module):
         *,
         causal: bool,
         diagnostics: bool = False,
+        q_events: Tensor | None = None,
+        k_events: Tensor | None = None,
     ) -> tuple[Tensor, dict | None]:
         """Mix supplied Q/K (hard codes or normalized continuous) and V."""
         if (
@@ -373,8 +467,22 @@ class PolarAttentionV2(nn.Module):
         legal_broadcast = legal[None, :, None]
 
         raw_scores = (q @ k.transpose(-2, -1)).masked_fill(~legal_broadcast, 0)
-        scaled_scores = (raw_scores / self.score_scale).masked_fill(~legal_broadcast, 0)
-        weights = weight_rows_v2(scaled_scores, legal_broadcast, self.mapping)
+        eff_scale = 1.0 if self.mapping in _INTSHIFT_MAPPINGS else self.score_scale
+        scaled_scores = (raw_scores / eff_scale).masked_fill(~legal_broadcast, 0)
+
+        diff_lam = None
+        if self.diff_logit is not None:
+            diff_lam = torch.sigmoid(self.diff_logit)[:, None, :, None, None]
+
+        coact_scores = None
+        if self.mapping == "coact_polar_intshift":
+            qe = q.abs() if q_events is None else q_events.masked_fill(invalid, 0)
+            ke = k.abs() if k_events is None else k_events.masked_fill(invalid, 0)
+            coact_scores = (qe @ ke.transpose(-2, -1)).masked_fill(~legal_broadcast, 0)
+
+        weights = weight_rows_v2(
+            scaled_scores, legal_broadcast, self.mapping, diff_lambda=diff_lam, coact_scores=coact_scores
+        )
         context = (weights @ v).masked_fill(~legal_broadcast.any(dim=-1, keepdim=True), 0)
         if not torch.isfinite(context).all().item():
             raise ValueError("attention context must be finite")
@@ -382,7 +490,9 @@ class PolarAttentionV2(nn.Module):
         if diagnostics:
             stats = _mixing_stats(raw_scores, weights, context, legal, q, k, self.qk_mode)
             stats["scaled_scores"] = scaled_scores.detach()
-            stats["score_scale"] = self.score_scale
+            stats["score_scale"] = eff_scale
+            if diff_lam is not None:
+                stats["diff_lambda"] = diff_lam.detach().reshape(self.steps, self.heads)
         return context, stats
 
     def forward(
@@ -395,6 +505,7 @@ class PolarAttentionV2(nn.Module):
     ) -> tuple[Tensor, Tensor, dict | None]:
         u_q_hat, u_k_hat, v = self.project(x, valid_mask)
         q_stats = k_stats = None
+        q_events = k_events = None
         if self.q_quantizer is None:
             q, k = u_q_hat, u_k_hat
             rate_loss = x.new_zeros(())
@@ -409,7 +520,9 @@ class PolarAttentionV2(nn.Module):
 
             rate_loss = (rate_loss_for(q_events) + rate_loss_for(k_events)) * 0.5
 
-        context, mixing = self.mix(q, k, v, valid_mask, causal=causal, diagnostics=diagnostics)
+        context, mixing = self.mix(
+            q, k, v, valid_mask, causal=causal, diagnostics=diagnostics, q_events=q_events, k_events=k_events
+        )
         mixed = self.out(context.transpose(2, 3).flatten(3)).masked_fill(~valid_mask[None, :, :, None], 0)
         if not torch.isfinite(mixed).all().item():
             raise ValueError("attention output must be finite")
