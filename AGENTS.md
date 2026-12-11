@@ -3,7 +3,6 @@
 ## Working in this repository
 
 - Read the [README](README.md) and the documents relevant to the task. Treat proposals and unverified literature claims as hypotheses, not established results.
-- Keep `AGENTS.md` in English. `README.md` is the Chinese-language discussion record and stays in Chinese. This does not set a language for research notes or conversations; follow the user's request.
 - Use this project's `.venv` or `uv run --locked --offline`. Do not depend on a sibling project's virtual environment. Confirm before changing the pinned Python or CUDA-enabled PyTorch version.
 - Use LaTeX for mathematical notation in Markdown and fenced blocks for code or pseudocode. Distinguish findings from prior work, mathematical deductions, and results from this repository.
 
@@ -38,7 +37,6 @@ Work inside `PolarLIF/` with its own lockfile; run `uv sync --locked` there befo
 ## Experiments and verification
 
 - Compare shared decay, firing-dependent decay, and polarity-dependent decay with the same time step, thresholds, reset, and surrogate gradient. Verify that tying the decay parameters recovers the shared baseline step by step, and check the signed soft-reset residual before benchmarking.
-- For the fast-weight study, run all four cells of the 2×2 comparison on the same backbone. Record configurations, seeds, metrics, and devices. Report parameter counts, state memory, and operation costs separately; distinguish estimated from measured energy.
 - Keep raw data, checkpoints, and bulk outputs out of version control. Track runnable configurations and concise result summaries.
 - Frozen results are only reproducible against the code and lockfile they were frozen with. Changing a hashed source file or lockfile invalidates the corresponding manifest; open a new run directory instead of editing a frozen one.
 
